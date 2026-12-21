@@ -23,7 +23,11 @@
         "toggle_overlay": true,
         "padding-block-start": 64,
         "padding-block-end": 48,
-        "overlay_color": "#121212D9"
+        "overlay_color": "#12121299",
+        "image_1": "shopify://shop_images/2399420_20260304102132_1.png",
+        "media_type_1": "image",
+        "overlay_style": "solid",
+        "gradient_direction": "to top"
       },
       "blocks": {
         "intro": {
