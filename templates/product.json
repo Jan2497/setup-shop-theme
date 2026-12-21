@@ -197,7 +197,8 @@
                   "type": "quantity",
                   "static": true,
                   "settings": {},
-                  "blocks": {}
+                  "blocks": {},
+                  "disabled": true
                 },
                 "add-to-cart": {
                   "type": "add-to-cart",
