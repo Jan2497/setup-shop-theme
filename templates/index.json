@@ -462,7 +462,7 @@
           "blocks": {
             "l_m4": {
               "type": "group",
-              "name": "BMW M4 GT3 (Platzhalter)",
+              "name": "BMW M4 LMGT3 (Platzhalter)",
               "settings": {
                 "gap": 8,
                 "border": "solid",
@@ -477,7 +477,7 @@
                 "t": {
                   "type": "text",
                   "settings": {
-                    "text": "<h3>BMW M4 GT3 · LMU</h3>",
+                    "text": "<h3>BMW M4 LMGT3 · LMU</h3>",
                     "type_preset": "h3",
                     "width": "100%"
                   }
@@ -498,7 +498,7 @@
             },
             "l_mc": {
               "type": "group",
-              "name": "McLaren GT3 (Platzhalter)",
+              "name": "McLaren 720S LMGT3 Evo (Platzhalter)",
               "settings": {
                 "gap": 8,
                 "border": "solid",
@@ -513,7 +513,7 @@
                 "t": {
                   "type": "text",
                   "settings": {
-                    "text": "<h3>McLaren 720S GT3 · LMU</h3>",
+                    "text": "<h3>McLaren 720S LMGT3 Evo · LMU</h3>",
                     "type_preset": "h3",
                     "width": "100%"
                   }
@@ -534,7 +534,7 @@
             },
             "l_lx": {
               "type": "group",
-              "name": "Lexus GT3 (Platzhalter)",
+              "name": "Lexus RC F LMGT3 (Platzhalter)",
               "settings": {
                 "gap": 8,
                 "border": "solid",
@@ -549,7 +549,7 @@
                 "t": {
                   "type": "text",
                   "settings": {
-                    "text": "<h3>Lexus RC F GT3 · LMU</h3>",
+                    "text": "<h3>Lexus RC F LMGT3 · LMU</h3>",
                     "type_preset": "h3",
                     "width": "100%"
                   }
@@ -594,7 +594,7 @@
                 "x": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>GT3 Bundle folgt</p>",
+                    "text": "<p>LMGT3 Bundle folgt</p>",
                     "type_preset": "rte",
                     "width": "100%"
                   }
