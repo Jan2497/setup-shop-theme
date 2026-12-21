@@ -241,6 +241,161 @@
                 "padding-inline-end": 0
               },
               "blocks": {}
+            },
+            "konsole": {
+              "type": "text",
+              "name": "Konsolen-Hinweis",
+              "settings": {
+                "text": "<p><strong>Auf Konsole?</strong> Setup-Dateien lassen sich dort nicht importieren. Du überträgst die Werte von Hand und speicherst das Setup unter eigenem Namen. <a href=\"/pages/installation\">So geht's</a></p>",
+                "type_preset": "rte",
+                "width": "100%",
+                "font_size": "0.875rem"
+              }
+            },
+            "inhalt": {
+              "type": "accordion",
+              "name": "Was ist drin",
+              "settings": {
+                "dividers": true
+              },
+              "blocks": {
+                "r1": {
+                  "type": "_accordion-row",
+                  "settings": {
+                    "heading": "Was ist drin",
+                    "open_by_default": true
+                  },
+                  "blocks": {
+                    "kacheln": {
+                      "type": "group",
+                      "name": "Kacheln",
+                      "settings": {
+                        "content_direction": "row",
+                        "vertical_on_mobile": false,
+                        "gap": 8
+                      },
+                      "blocks": {
+                        "k1": {
+                          "type": "group",
+                          "settings": {
+                            "gap": 2,
+                            "border": "solid",
+                            "border_width": 1,
+                            "border_radius": 8,
+                            "padding-block-start": 12,
+                            "padding-block-end": 12,
+                            "padding-inline-start": 12,
+                            "padding-inline-end": 12
+                          },
+                          "blocks": {
+                            "z": {
+                              "type": "text",
+                              "settings": {
+                                "text": "<h4>{{ closest.product.metafields.setup.anzahl_setups.value }}</h4>",
+                                "type_preset": "h4",
+                                "width": "100%"
+                              }
+                            },
+                            "l": {
+                              "type": "text",
+                              "settings": {
+                                "text": "<p>Setups</p>",
+                                "type_preset": "rte",
+                                "width": "100%"
+                              }
+                            }
+                          },
+                          "block_order": [
+                            "z",
+                            "l"
+                          ]
+                        },
+                        "k2": {
+                          "type": "group",
+                          "settings": {
+                            "gap": 2,
+                            "border": "solid",
+                            "border_width": 1,
+                            "border_radius": 8,
+                            "padding-block-start": 12,
+                            "padding-block-end": 12,
+                            "padding-inline-start": 12,
+                            "padding-inline-end": 12
+                          },
+                          "blocks": {
+                            "z": {
+                              "type": "text",
+                              "settings": {
+                                "text": "<h4>{{ closest.product.metafields.setup.anzahl_strecken.value }}</h4>",
+                                "type_preset": "h4",
+                                "width": "100%"
+                              }
+                            },
+                            "l": {
+                              "type": "text",
+                              "settings": {
+                                "text": "<p>Strecken</p>",
+                                "type_preset": "rte",
+                                "width": "100%"
+                              }
+                            }
+                          },
+                          "block_order": [
+                            "z",
+                            "l"
+                          ]
+                        },
+                        "k4": {
+                          "type": "group",
+                          "settings": {
+                            "gap": 2,
+                            "border": "solid",
+                            "border_width": 1,
+                            "border_radius": 8,
+                            "padding-block-start": 12,
+                            "padding-block-end": 12,
+                            "padding-inline-start": 12,
+                            "padding-inline-end": 12
+                          },
+                          "blocks": {
+                            "z": {
+                              "type": "text",
+                              "settings": {
+                                "text": "<h4>{{ closest.product.metafields.setup.spielversion.value }}</h4>",
+                                "type_preset": "h4",
+                                "width": "100%"
+                              }
+                            },
+                            "l": {
+                              "type": "text",
+                              "settings": {
+                                "text": "<p>Spielversion</p>",
+                                "type_preset": "rte",
+                                "width": "100%"
+                              }
+                            }
+                          },
+                          "block_order": [
+                            "z",
+                            "l"
+                          ]
+                        }
+                      },
+                      "block_order": [
+                        "k1",
+                        "k2",
+                        "k4"
+                      ]
+                    }
+                  },
+                  "block_order": [
+                    "kacheln"
+                  ]
+                }
+              },
+              "block_order": [
+                "r1"
+              ]
             }
           },
           "block_order": [
@@ -248,6 +403,8 @@
             "divider_VJhene",
             "variant_picker_R3rGDr",
             "buy_buttons_eYQEYi",
+            "konsole",
+            "inhalt",
             "text_aEtTtq"
           ]
         },
@@ -280,7 +437,7 @@
           "type": "text",
           "name": "t:names.header",
           "settings": {
-            "text": "<h2>You may also like </h2>",
+            "text": "<h3>Passt dazu</h3>",
             "width": "fit-content",
             "max_width": "normal",
             "alignment": "left",
