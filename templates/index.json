@@ -162,8 +162,8 @@
         "horizontal_alignment": "flex-start",
         "gap": 12,
         "section_width": "page-width",
-        "padding-block-start": 8,
-        "padding-block-end": 8
+        "padding-block-start": 20,
+        "padding-block-end": 12
       },
       "blocks": {
         "s_lmu": {
@@ -203,9 +203,9 @@
       "name": "Start: Vorteile-Leiste",
       "settings": {
         "content_direction": "row",
-        "vertical_on_mobile": false,
+        "vertical_on_mobile": true,
         "horizontal_alignment": "space-between",
-        "gap": 16,
+        "gap": 8,
         "section_width": "page-width",
         "border": "none",
         "border_width": 1,

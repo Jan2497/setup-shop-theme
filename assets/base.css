@@ -1881,3 +1881,12 @@ main h1 {
   transform: rotate(-1.8deg);
   transform-origin: left center;
 }
+
+/* RennWelten Setups: Startseite Handy (Mockup 11.12.) - pro Sim nur eine grosse Karte + Uebersichts-Karte.
+   Betrifft die Produktkarten "pc2" und "pc3" im Abschnitt "Start: ACC". */
+@media screen and (max-width: 749px) {
+  [id^="product-card-"][id*="pc2"],
+  [id^="product-card-"][id*="pc3"] {
+    display: none;
+  }
+}
