@@ -12,127 +12,796 @@
     "hero": {
       "type": "hero",
       "name": "Start: Einstieg",
-      "settings": {"content_direction": "row", "vertical_on_mobile": true, "horizontal_alignment": "space-between", "vertical_alignment": "center", "gap": 32, "section_width": "page-width", "section_height": "medium", "toggle_overlay": false, "padding-block-start": 64, "padding-block-end": 48},
-      "blocks": {
-        "intro": {"type": "group", "name": "Text links", "settings": {"content_direction": "column", "gap": 16, "width": "custom", "custom_width": 60, "width_mobile": "fill"},
-          "blocks": {
-            "h1": {"type": "text", "name": "Überschrift (H1)", "settings": {"text": "<h1>Setups, mit denen du schneller wirst</h1>", "type_preset": "h1", "width": "100%"}},
-            "sub": {"type": "text", "name": "Unterzeile", "settings": {"text": "<p>Für ACC und LMU, auf PC und Konsole. Jedes Pack mit einer kleinen Übersicht, welches Setup wofür ist.</p>", "type_preset": "rte", "width": "100%"}},
-            "btns": {"type": "group", "name": "Knöpfe", "settings": {"content_direction": "row", "vertical_on_mobile": false, "gap": 12},
-              "blocks": {
-                "b_acc": {"type": "button", "settings": {"label": "ACC Setups", "link": "shopify://collections/acc-gt3", "style_class": "button"}},
-                "b_lmu": {"type": "button", "settings": {"label": "LMU Setups", "link": "shopify://collections/lmu-gt3", "style_class": "button-secondary"}}
-              },
-              "block_order": ["b_acc", "b_lmu"]}
-          },
-          "block_order": ["h1", "sub", "btns"]},
-        "beginner": {"type": "group", "name": "Beginner-Kachel", "settings": {"content_direction": "column", "gap": 12, "width": "custom", "custom_width": 34, "width_mobile": "fill", "border": "solid", "border_width": 1, "border_radius": 8, "link": "shopify://collections/acc-beginner", "padding-block-start": 24, "padding-block-end": 24, "padding-inline-start": 24, "padding-inline-end": 24},
-          "blocks": {
-            "bt": {"type": "text", "settings": {"text": "<h3>Neu im Simracing?</h3>", "type_preset": "h3", "width": "100%"}},
-            "bx": {"type": "text", "settings": {"text": "<p>Die Beginner Packs sind für den Einstieg gedacht: einfache, stabile Setups für ein Auto.</p>", "type_preset": "rte", "width": "100%"}},
-            "bb": {"type": "button", "settings": {"label": "Zu den Beginner Packs", "link": "shopify://collections/acc-beginner", "style_class": "button-secondary"}}
-          },
-          "block_order": ["bt", "bx", "bb"]}
+      "settings": {
+        "content_direction": "row",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "space-between",
+        "vertical_alignment": "center",
+        "gap": 32,
+        "section_width": "page-width",
+        "section_height": "medium",
+        "toggle_overlay": true,
+        "padding-block-start": 64,
+        "padding-block-end": 48,
+        "overlay_color": "#121212D9"
       },
-      "block_order": ["intro", "beginner"]
+      "blocks": {
+        "intro": {
+          "type": "group",
+          "name": "Text links",
+          "settings": {
+            "content_direction": "column",
+            "gap": 16,
+            "width": "custom",
+            "custom_width": 60,
+            "width_mobile": "fill"
+          },
+          "blocks": {
+            "h1": {
+              "type": "text",
+              "name": "Überschrift (H1)",
+              "settings": {
+                "text": "<h1>Setups, mit denen du schneller wirst</h1>",
+                "type_preset": "h1",
+                "width": "100%"
+              }
+            },
+            "sub": {
+              "type": "text",
+              "name": "Unterzeile",
+              "settings": {
+                "text": "<p>Für ACC und LMU, auf PC und Konsole. Jedes Pack mit einer kleinen Übersicht, welches Setup wofür ist.</p>",
+                "type_preset": "rte",
+                "width": "100%"
+              }
+            },
+            "btns": {
+              "type": "group",
+              "name": "Knöpfe",
+              "settings": {
+                "content_direction": "row",
+                "vertical_on_mobile": false,
+                "gap": 12
+              },
+              "blocks": {
+                "b_acc": {
+                  "type": "button",
+                  "settings": {
+                    "label": "ACC Setups",
+                    "link": "shopify://collections/acc-gt3",
+                    "style_class": "button"
+                  }
+                },
+                "b_lmu": {
+                  "type": "button",
+                  "settings": {
+                    "label": "LMU Setups",
+                    "link": "shopify://collections/lmu-gt3",
+                    "style_class": "button-secondary"
+                  }
+                }
+              },
+              "block_order": [
+                "b_acc",
+                "b_lmu"
+              ]
+            }
+          },
+          "block_order": [
+            "h1",
+            "sub",
+            "btns"
+          ]
+        },
+        "beginner": {
+          "type": "group",
+          "name": "Beginner-Kachel",
+          "settings": {
+            "content_direction": "column",
+            "gap": 12,
+            "width": "custom",
+            "custom_width": 34,
+            "width_mobile": "fill",
+            "border": "solid",
+            "border_width": 1,
+            "border_radius": 8,
+            "link": "shopify://collections/acc-beginner",
+            "padding-block-start": 24,
+            "padding-block-end": 24,
+            "padding-inline-start": 24,
+            "padding-inline-end": 24
+          },
+          "blocks": {
+            "bt": {
+              "type": "text",
+              "settings": {
+                "text": "<h3>Neu im Simracing?</h3>",
+                "type_preset": "h3",
+                "width": "100%"
+              }
+            },
+            "bx": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Die Beginner Packs sind für den Einstieg gedacht: einfache, stabile Setups für ein Auto.</p>",
+                "type_preset": "rte",
+                "width": "100%"
+              }
+            },
+            "bb": {
+              "type": "button",
+              "settings": {
+                "label": "Zu den Beginner Packs",
+                "link": "shopify://collections/acc-beginner",
+                "style_class": "button-secondary"
+              }
+            }
+          },
+          "block_order": [
+            "bt",
+            "bx",
+            "bb"
+          ]
+        }
+      },
+      "block_order": [
+        "intro",
+        "beginner"
+      ]
     },
     "simwahl": {
       "type": "section",
       "name": "Start: Sim-Wahl",
-      "settings": {"content_direction": "row", "vertical_on_mobile": false, "horizontal_alignment": "flex-start", "gap": 12, "section_width": "page-width", "padding-block-start": 8, "padding-block-end": 8},
-      "blocks": {
-        "s_lmu": {"type": "button", "settings": {"label": "LMU", "link": "shopify://collections/lmu-gt3", "style_class": "button-secondary"}},
-        "s_acc": {"type": "button", "settings": {"label": "ACC", "link": "shopify://collections/acc-gt3", "style_class": "button-secondary"}},
-        "s_evo": {"type": "text", "name": "AC EVO (coming soon)", "settings": {"text": "<p><strong>AC EVO</strong> · coming soon</p>", "type_preset": "rte", "width": "fit-content"}}
+      "settings": {
+        "content_direction": "row",
+        "vertical_on_mobile": false,
+        "horizontal_alignment": "flex-start",
+        "gap": 12,
+        "section_width": "page-width",
+        "padding-block-start": 8,
+        "padding-block-end": 8
       },
-      "block_order": ["s_lmu", "s_acc", "s_evo"]
+      "blocks": {
+        "s_lmu": {
+          "type": "button",
+          "settings": {
+            "label": "LMU",
+            "link": "shopify://collections/lmu-gt3",
+            "style_class": "button-secondary"
+          }
+        },
+        "s_acc": {
+          "type": "button",
+          "settings": {
+            "label": "ACC",
+            "link": "shopify://collections/acc-gt3",
+            "style_class": "button-secondary"
+          }
+        },
+        "s_evo": {
+          "type": "text",
+          "name": "AC EVO (coming soon)",
+          "settings": {
+            "text": "<p><strong>AC EVO</strong> · coming soon</p>",
+            "type_preset": "rte",
+            "width": "fit-content"
+          }
+        }
+      },
+      "block_order": [
+        "s_lmu",
+        "s_acc",
+        "s_evo"
+      ]
     },
     "leiste": {
       "type": "section",
       "name": "Start: Vorteile-Leiste",
-      "settings": {"content_direction": "row", "vertical_on_mobile": false, "horizontal_alignment": "space-between", "gap": 16, "section_width": "page-width", "border": "solid", "border_width": 1, "padding-block-start": 16, "padding-block-end": 16},
-      "blocks": {
-        "l1": {"type": "text", "settings": {"text": "<p><strong>Übersicht</strong> in jedem Pack</p>", "type_preset": "rte", "width": "fit-content"}},
-        "l2": {"type": "text", "settings": {"text": "<p><strong>PC und Konsole</strong></p>", "type_preset": "rte", "width": "fit-content"}},
-        "l3": {"type": "text", "settings": {"text": "<p><strong>Sofort-Download</strong></p>", "type_preset": "rte", "width": "fit-content"}},
-        "l4": {"type": "text", "settings": {"text": "<p><strong>12 Monate</strong> Updates</p>", "type_preset": "rte", "width": "fit-content"}}
+      "settings": {
+        "content_direction": "row",
+        "vertical_on_mobile": false,
+        "horizontal_alignment": "space-between",
+        "gap": 16,
+        "section_width": "page-width",
+        "border": "none",
+        "border_width": 1,
+        "padding-block-start": 16,
+        "padding-block-end": 16
       },
-      "block_order": ["l1", "l2", "l3", "l4"]
+      "blocks": {
+        "l1": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>Übersicht</strong> in jedem Pack</p>",
+            "type_preset": "rte",
+            "width": "fit-content"
+          }
+        },
+        "l2": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>PC und Konsole</strong></p>",
+            "type_preset": "rte",
+            "width": "fit-content"
+          }
+        },
+        "l3": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>Sofort-Download</strong></p>",
+            "type_preset": "rte",
+            "width": "fit-content"
+          }
+        },
+        "l4": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>12 Monate</strong> Updates</p>",
+            "type_preset": "rte",
+            "width": "fit-content"
+          }
+        }
+      },
+      "block_order": [
+        "l1",
+        "l2",
+        "l3",
+        "l4"
+      ]
     },
     "acc": {
       "type": "section",
       "name": "Start: ACC",
-      "settings": {"content_direction": "column", "gap": 24, "section_width": "page-width", "padding-block-start": 56, "padding-block-end": 24},
-      "blocks": {
-        "acc_h": {"type": "text", "settings": {"text": "<h2>ACC</h2>", "type_preset": "h2", "width": "100%"}},
-        "acc_row": {"type": "group", "name": "Kacheln", "settings": {"content_direction": "row", "vertical_on_mobile": true, "gap": 16, "horizontal_alignment": "space-between", "vertical_alignment": "flex-start"},
-          "blocks": {
-            "pc1": {"type": "product-card", "settings": {"product": "acc-gt3-bundle", "product_card_gap": 8},
-              "blocks": {"g": {"type": "_product-card-gallery", "settings": {"image_ratio": "square"}}, "t": {"type": "product-title", "settings": {}}, "p": {"type": "price", "settings": {"show_installments": false}}},
-              "block_order": ["g", "t", "p"]},
-            "pc2": {"type": "product-card", "settings": {"product": "acc-elite-bundle", "product_card_gap": 8},
-              "blocks": {"g": {"type": "_product-card-gallery", "settings": {"image_ratio": "square"}}, "t": {"type": "product-title", "settings": {}}, "p": {"type": "price", "settings": {"show_installments": false}}},
-              "block_order": ["g", "t", "p"]},
-            "pc3": {"type": "product-card", "settings": {"product": "acc-bmw-m4-gt3", "product_card_gap": 8},
-              "blocks": {"g": {"type": "_product-card-gallery", "settings": {"image_ratio": "square"}}, "t": {"type": "product-title", "settings": {}}, "p": {"type": "price", "settings": {"show_installments": false}}},
-              "block_order": ["g", "t", "p"]},
-            "acc_all": {"type": "group", "name": "Link-Kachel", "settings": {"content_direction": "column", "gap": 12, "vertical_alignment_flex_direction_column": "center", "border": "solid", "border_width": 1, "border_radius": 8, "link": "shopify://collections/acc-gt3", "padding-block-start": 24, "padding-block-end": 24, "padding-inline-start": 24, "padding-inline-end": 24},
-              "blocks": {"at": {"type": "text", "settings": {"text": "<h3>Alle ACC Setups</h3>", "type_preset": "h3", "width": "100%"}}, "ax": {"type": "text", "settings": {"text": "<p>GT3, GT2, GT4, Bundles und Beginner Packs</p>", "type_preset": "rte", "width": "100%"}}},
-              "block_order": ["at", "ax"]}
-          },
-          "block_order": ["pc1", "pc2", "pc3", "acc_all"]}
+      "settings": {
+        "content_direction": "column",
+        "gap": 24,
+        "section_width": "page-width",
+        "padding-block-start": 56,
+        "padding-block-end": 24
       },
-      "block_order": ["acc_h", "acc_row"]
+      "blocks": {
+        "acc_h": {
+          "type": "text",
+          "settings": {
+            "text": "<h2>ACC</h2>",
+            "type_preset": "h2",
+            "width": "100%"
+          }
+        },
+        "acc_row": {
+          "type": "group",
+          "name": "Kacheln",
+          "settings": {
+            "content_direction": "row",
+            "vertical_on_mobile": true,
+            "gap": 16,
+            "horizontal_alignment": "space-between",
+            "vertical_alignment": "flex-start"
+          },
+          "blocks": {
+            "pc1": {
+              "type": "product-card",
+              "settings": {
+                "product": "acc-gt3-bundle",
+                "product_card_gap": 8,
+                "width": "custom",
+                "custom_width": 23
+              },
+              "blocks": {
+                "g": {
+                  "type": "_product-card-gallery",
+                  "settings": {
+                    "image_ratio": "square"
+                  }
+                },
+                "t": {
+                  "type": "product-title",
+                  "settings": {}
+                },
+                "p": {
+                  "type": "price",
+                  "settings": {
+                    "show_installments": false
+                  }
+                }
+              },
+              "block_order": [
+                "g",
+                "t",
+                "p"
+              ]
+            },
+            "pc2": {
+              "type": "product-card",
+              "settings": {
+                "product": "acc-elite-bundle",
+                "product_card_gap": 8,
+                "width": "custom",
+                "custom_width": 23
+              },
+              "blocks": {
+                "g": {
+                  "type": "_product-card-gallery",
+                  "settings": {
+                    "image_ratio": "square"
+                  }
+                },
+                "t": {
+                  "type": "product-title",
+                  "settings": {}
+                },
+                "p": {
+                  "type": "price",
+                  "settings": {
+                    "show_installments": false
+                  }
+                }
+              },
+              "block_order": [
+                "g",
+                "t",
+                "p"
+              ]
+            },
+            "pc3": {
+              "type": "product-card",
+              "settings": {
+                "product": "acc-bmw-m4-gt3",
+                "product_card_gap": 8,
+                "width": "custom",
+                "custom_width": 23
+              },
+              "blocks": {
+                "g": {
+                  "type": "_product-card-gallery",
+                  "settings": {
+                    "image_ratio": "square"
+                  }
+                },
+                "t": {
+                  "type": "product-title",
+                  "settings": {}
+                },
+                "p": {
+                  "type": "price",
+                  "settings": {
+                    "show_installments": false
+                  }
+                }
+              },
+              "block_order": [
+                "g",
+                "t",
+                "p"
+              ]
+            },
+            "acc_all": {
+              "type": "group",
+              "name": "Link-Kachel",
+              "settings": {
+                "content_direction": "column",
+                "gap": 12,
+                "vertical_alignment_flex_direction_column": "center",
+                "border": "solid",
+                "border_width": 1,
+                "border_radius": 8,
+                "link": "shopify://collections/acc-gt3",
+                "padding-block-start": 24,
+                "padding-block-end": 24,
+                "padding-inline-start": 24,
+                "padding-inline-end": 24,
+                "width": "custom",
+                "custom_width": 23
+              },
+              "blocks": {
+                "at": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<h3>Alle ACC Setups</h3>",
+                    "type_preset": "h3",
+                    "width": "100%"
+                  }
+                },
+                "ax": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>GT3, GT2, GT4, Bundles und Beginner Packs</p>",
+                    "type_preset": "rte",
+                    "width": "100%"
+                  }
+                }
+              },
+              "block_order": [
+                "at",
+                "ax"
+              ]
+            }
+          },
+          "block_order": [
+            "pc1",
+            "pc2",
+            "pc3",
+            "acc_all"
+          ]
+        }
+      },
+      "block_order": [
+        "acc_h",
+        "acc_row"
+      ]
     },
     "lmu": {
       "type": "section",
       "name": "Start: LMU",
-      "settings": {"content_direction": "column", "gap": 24, "section_width": "page-width", "padding-block-start": 32, "padding-block-end": 48},
-      "blocks": {
-        "lmu_h": {"type": "text", "settings": {"text": "<h2>LMU</h2>", "type_preset": "h2", "width": "100%"}},
-        "lmu_row": {"type": "group", "name": "Kacheln (Platzhalter bis Produkte da sind)", "settings": {"content_direction": "row", "vertical_on_mobile": true, "gap": 16, "horizontal_alignment": "space-between", "vertical_alignment": "flex-start"},
-          "blocks": {
-            "l_m4": {"type": "group", "name": "BMW M4 GT3 (Platzhalter)", "settings": {"gap": 8, "border": "solid", "border_width": 1, "border_radius": 8, "padding-block-start": 24, "padding-block-end": 24, "padding-inline-start": 24, "padding-inline-end": 24},
-              "blocks": {"t": {"type": "text", "settings": {"text": "<h3>BMW M4 GT3 · LMU</h3>", "type_preset": "h3", "width": "100%"}}, "x": {"type": "text", "settings": {"text": "<p>In Arbeit</p>", "type_preset": "rte", "width": "100%"}}}, "block_order": ["t", "x"]},
-            "l_mc": {"type": "group", "name": "McLaren GT3 (Platzhalter)", "settings": {"gap": 8, "border": "solid", "border_width": 1, "border_radius": 8, "padding-block-start": 24, "padding-block-end": 24, "padding-inline-start": 24, "padding-inline-end": 24},
-              "blocks": {"t": {"type": "text", "settings": {"text": "<h3>McLaren 720S GT3 · LMU</h3>", "type_preset": "h3", "width": "100%"}}, "x": {"type": "text", "settings": {"text": "<p>In Arbeit</p>", "type_preset": "rte", "width": "100%"}}}, "block_order": ["t", "x"]},
-            "l_lx": {"type": "group", "name": "Lexus GT3 (Platzhalter)", "settings": {"gap": 8, "border": "solid", "border_width": 1, "border_radius": 8, "padding-block-start": 24, "padding-block-end": 24, "padding-inline-start": 24, "padding-inline-end": 24},
-              "blocks": {"t": {"type": "text", "settings": {"text": "<h3>Lexus RC F GT3 · LMU</h3>", "type_preset": "h3", "width": "100%"}}, "x": {"type": "text", "settings": {"text": "<p>In Arbeit</p>", "type_preset": "rte", "width": "100%"}}}, "block_order": ["t", "x"]},
-            "lmu_all": {"type": "group", "name": "Link-Kachel", "settings": {"gap": 12, "border": "solid", "border_width": 1, "border_radius": 8, "link": "shopify://collections/lmu-gt3", "padding-block-start": 24, "padding-block-end": 24, "padding-inline-start": 24, "padding-inline-end": 24},
-              "blocks": {"t": {"type": "text", "settings": {"text": "<h3>Alle LMU Setups</h3>", "type_preset": "h3", "width": "100%"}}, "x": {"type": "text", "settings": {"text": "<p>GT3 Bundle folgt</p>", "type_preset": "rte", "width": "100%"}}}, "block_order": ["t", "x"]}
-          },
-          "block_order": ["l_m4", "l_mc", "l_lx", "lmu_all"]}
+      "settings": {
+        "content_direction": "column",
+        "gap": 24,
+        "section_width": "page-width",
+        "padding-block-start": 32,
+        "padding-block-end": 48
       },
-      "block_order": ["lmu_h", "lmu_row"]
+      "blocks": {
+        "lmu_h": {
+          "type": "text",
+          "settings": {
+            "text": "<h2>LMU</h2>",
+            "type_preset": "h2",
+            "width": "100%"
+          }
+        },
+        "lmu_row": {
+          "type": "group",
+          "name": "Kacheln (Platzhalter bis Produkte da sind)",
+          "settings": {
+            "content_direction": "row",
+            "vertical_on_mobile": true,
+            "gap": 16,
+            "horizontal_alignment": "space-between",
+            "vertical_alignment": "flex-start"
+          },
+          "blocks": {
+            "l_m4": {
+              "type": "group",
+              "name": "BMW M4 GT3 (Platzhalter)",
+              "settings": {
+                "gap": 8,
+                "border": "solid",
+                "border_width": 1,
+                "border_radius": 8,
+                "padding-block-start": 24,
+                "padding-block-end": 24,
+                "padding-inline-start": 24,
+                "padding-inline-end": 24
+              },
+              "blocks": {
+                "t": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<h3>BMW M4 GT3 · LMU</h3>",
+                    "type_preset": "h3",
+                    "width": "100%"
+                  }
+                },
+                "x": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>In Arbeit</p>",
+                    "type_preset": "rte",
+                    "width": "100%"
+                  }
+                }
+              },
+              "block_order": [
+                "t",
+                "x"
+              ]
+            },
+            "l_mc": {
+              "type": "group",
+              "name": "McLaren GT3 (Platzhalter)",
+              "settings": {
+                "gap": 8,
+                "border": "solid",
+                "border_width": 1,
+                "border_radius": 8,
+                "padding-block-start": 24,
+                "padding-block-end": 24,
+                "padding-inline-start": 24,
+                "padding-inline-end": 24
+              },
+              "blocks": {
+                "t": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<h3>McLaren 720S GT3 · LMU</h3>",
+                    "type_preset": "h3",
+                    "width": "100%"
+                  }
+                },
+                "x": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>In Arbeit</p>",
+                    "type_preset": "rte",
+                    "width": "100%"
+                  }
+                }
+              },
+              "block_order": [
+                "t",
+                "x"
+              ]
+            },
+            "l_lx": {
+              "type": "group",
+              "name": "Lexus GT3 (Platzhalter)",
+              "settings": {
+                "gap": 8,
+                "border": "solid",
+                "border_width": 1,
+                "border_radius": 8,
+                "padding-block-start": 24,
+                "padding-block-end": 24,
+                "padding-inline-start": 24,
+                "padding-inline-end": 24
+              },
+              "blocks": {
+                "t": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<h3>Lexus RC F GT3 · LMU</h3>",
+                    "type_preset": "h3",
+                    "width": "100%"
+                  }
+                },
+                "x": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>In Arbeit</p>",
+                    "type_preset": "rte",
+                    "width": "100%"
+                  }
+                }
+              },
+              "block_order": [
+                "t",
+                "x"
+              ]
+            },
+            "lmu_all": {
+              "type": "group",
+              "name": "Link-Kachel",
+              "settings": {
+                "gap": 12,
+                "border": "solid",
+                "border_width": 1,
+                "border_radius": 8,
+                "link": "shopify://collections/lmu-gt3",
+                "padding-block-start": 24,
+                "padding-block-end": 24,
+                "padding-inline-start": 24,
+                "padding-inline-end": 24
+              },
+              "blocks": {
+                "t": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<h3>Alle LMU Setups</h3>",
+                    "type_preset": "h3",
+                    "width": "100%"
+                  }
+                },
+                "x": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>GT3 Bundle folgt</p>",
+                    "type_preset": "rte",
+                    "width": "100%"
+                  }
+                }
+              },
+              "block_order": [
+                "t",
+                "x"
+              ]
+            }
+          },
+          "block_order": [
+            "l_m4",
+            "l_mc",
+            "l_lx",
+            "lmu_all"
+          ]
+        }
+      },
+      "block_order": [
+        "lmu_h",
+        "lmu_row"
+      ]
     },
     "video": {
       "type": "section",
       "name": "Start: Erklärvideo",
-      "settings": {"content_direction": "column", "gap": 16, "section_width": "page-width", "padding-block-start": 48, "padding-block-end": 48},
-      "blocks": {
-        "vh": {"type": "text", "settings": {"text": "<h2>Trailbraking erklärt</h2>", "type_preset": "h2", "width": "100%"}},
-        "vx": {"type": "text", "settings": {"text": "<p>Das Prinzip im Video, die fertigen Werte im Shop.</p>", "type_preset": "rte", "width": "100%"}},
-        "vv": {"type": "video", "settings": {"source": "url", "aspect_ratio": "16/9"}}
+      "settings": {
+        "content_direction": "column",
+        "gap": 16,
+        "section_width": "page-width",
+        "padding-block-start": 48,
+        "padding-block-end": 48
       },
-      "block_order": ["vh", "vx", "vv"]
+      "blocks": {
+        "vh": {
+          "type": "text",
+          "settings": {
+            "text": "<h2>Trailbraking erklärt</h2>",
+            "type_preset": "h2",
+            "width": "100%"
+          }
+        },
+        "vx": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Das Prinzip im Video, die fertigen Werte im Shop.</p>",
+            "type_preset": "rte",
+            "width": "100%"
+          }
+        },
+        "vv": {
+          "type": "video",
+          "settings": {
+            "source": "url",
+            "aspect_ratio": "16/9"
+          }
+        }
+      },
+      "block_order": [
+        "vh",
+        "vx",
+        "vv"
+      ]
     },
     "howto": {
       "type": "section",
       "name": "Start: So funktioniert's",
-      "settings": {"content_direction": "column", "gap": 24, "section_width": "page-width", "padding-block-start": 48, "padding-block-end": 64},
-      "blocks": {
-        "hh": {"type": "text", "settings": {"text": "<h2>So funktioniert's</h2>", "type_preset": "h2", "width": "100%"}},
-        "row": {"type": "group", "settings": {"content_direction": "row", "vertical_on_mobile": true, "gap": 24, "vertical_alignment": "flex-start"},
-          "blocks": {
-            "s1": {"type": "group", "settings": {"gap": 8}, "blocks": {"t": {"type": "text", "settings": {"text": "<h3>Pack wählen</h3>", "type_preset": "h3", "width": "100%"}}, "x": {"type": "text", "settings": {"text": "<p>Einzelnes Auto oder Bundle. Bezahlen mit PayPal, ohne Konto-Pflicht.</p>", "type_preset": "rte", "width": "100%"}}}, "block_order": ["t", "x"]},
-            "s2": {"type": "group", "settings": {"gap": 8}, "blocks": {"t": {"type": "text", "settings": {"text": "<h3>Sofort herunterladen</h3>", "type_preset": "h3", "width": "100%"}}, "x": {"type": "text", "settings": {"text": "<p>Der Download liegt direkt nach dem Kauf in deinem Konto. Updates bekommst du 12 Monate dort.</p>", "type_preset": "rte", "width": "100%"}}}, "block_order": ["t", "x"]},
-            "s3": {"type": "group", "settings": {"gap": 8}, "blocks": {"t": {"type": "text", "settings": {"text": "<h3>Installieren</h3>", "type_preset": "h3", "width": "100%"}}, "x": {"type": "text", "settings": {"text": "<p>Am PC Dateien in den Setup-Ordner kopieren, auf der Konsole Werte aus dem PDF übernehmen.</p>", "type_preset": "rte", "width": "100%"}}}, "block_order": ["t", "x"]}
-          },
-          "block_order": ["s1", "s2", "s3"]},
-        "hb": {"type": "button", "settings": {"label": "Zur Installationsanleitung", "link": "shopify://pages/installation", "style_class": "button-secondary"}}
+      "settings": {
+        "content_direction": "column",
+        "gap": 24,
+        "section_width": "page-width",
+        "padding-block-start": 48,
+        "padding-block-end": 64
       },
-      "block_order": ["hh", "row", "hb"]
+      "blocks": {
+        "hh": {
+          "type": "text",
+          "settings": {
+            "text": "<h2>So funktioniert's</h2>",
+            "type_preset": "h2",
+            "width": "100%"
+          }
+        },
+        "row": {
+          "type": "group",
+          "settings": {
+            "content_direction": "row",
+            "vertical_on_mobile": true,
+            "gap": 24,
+            "vertical_alignment": "flex-start"
+          },
+          "blocks": {
+            "s1": {
+              "type": "group",
+              "settings": {
+                "gap": 8
+              },
+              "blocks": {
+                "t": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<h3>Pack wählen</h3>",
+                    "type_preset": "h3",
+                    "width": "100%"
+                  }
+                },
+                "x": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Einzelnes Auto oder Bundle. Bezahlen mit PayPal, ohne Konto-Pflicht.</p>",
+                    "type_preset": "rte",
+                    "width": "100%"
+                  }
+                }
+              },
+              "block_order": [
+                "t",
+                "x"
+              ]
+            },
+            "s2": {
+              "type": "group",
+              "settings": {
+                "gap": 8
+              },
+              "blocks": {
+                "t": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<h3>Sofort herunterladen</h3>",
+                    "type_preset": "h3",
+                    "width": "100%"
+                  }
+                },
+                "x": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Der Download liegt direkt nach dem Kauf in deinem Konto. Updates bekommst du 12 Monate dort.</p>",
+                    "type_preset": "rte",
+                    "width": "100%"
+                  }
+                }
+              },
+              "block_order": [
+                "t",
+                "x"
+              ]
+            },
+            "s3": {
+              "type": "group",
+              "settings": {
+                "gap": 8
+              },
+              "blocks": {
+                "t": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<h3>Installieren</h3>",
+                    "type_preset": "h3",
+                    "width": "100%"
+                  }
+                },
+                "x": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Am PC Dateien in den Setup-Ordner kopieren, auf der Konsole Werte aus dem PDF übernehmen.</p>",
+                    "type_preset": "rte",
+                    "width": "100%"
+                  }
+                }
+              },
+              "block_order": [
+                "t",
+                "x"
+              ]
+            }
+          },
+          "block_order": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        },
+        "hb": {
+          "type": "button",
+          "settings": {
+            "label": "Zur Installationsanleitung",
+            "link": "shopify://pages/installation",
+            "style_class": "button-secondary"
+          }
+        }
+      },
+      "block_order": [
+        "hh",
+        "row",
+        "hb"
+      ]
     }
   },
-  "order": ["hero", "simwahl", "leiste", "acc", "lmu", "video", "howto"]
+  "order": [
+    "hero",
+    "simwahl",
+    "leiste",
+    "acc",
+    "lmu",
+    "video",
+    "howto"
+  ]
 }
