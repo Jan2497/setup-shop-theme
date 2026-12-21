@@ -650,7 +650,8 @@
           "type": "video",
           "settings": {
             "source": "url",
-            "aspect_ratio": "16/9"
+            "aspect_ratio": "16/9",
+            "video_url": "https://www.youtube.com/watch?v=GfUOuUwbjtg"
           }
         }
       },

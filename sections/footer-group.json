@@ -111,7 +111,7 @@
           "type": "menu",
           "settings": {
             "menu": "footer",
-            "heading": "",
+            "heading": "Hilfe",
             "menu_spacing": 12,
             "show_as_accordion": false,
             "accordion_icon": "plus",
