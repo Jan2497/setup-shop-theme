@@ -80,7 +80,7 @@
               "type": "text",
               "name": "t:names.text",
               "settings": {
-                "text": "<p>Setups für ACC und LMU, für PC und Konsole. Jedes Paket mit Erklärung, damit du verstehst, was du fährst.</p>",
+                "text": "<p>Setups für ACC und LMU, für PC und Konsole. Jedes Pack mit einer kleinen Übersicht, welches Setup wofür ist.</p>",
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "left",
@@ -123,29 +123,11 @@
             "padding-inline-start": 0,
             "padding-inline-end": 0
           }
-        },
-        "menu_main": {
-          "type": "menu",
-          "settings": {
-            "menu": "main-menu",
-            "heading": "",
-            "menu_spacing": 12,
-            "show_as_accordion": false,
-            "accordion_icon": "plus",
-            "accordion_dividers": false,
-            "heading_preset": "paragraph",
-            "link_preset": "paragraph",
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          }
         }
       },
       "block_order": [
         "group_wErUQf",
-        "menu_footer",
-        "menu_main"
+        "menu_footer"
       ],
       "name": "t:names.footer",
       "settings": {
