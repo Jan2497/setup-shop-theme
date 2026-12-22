@@ -1,0 +1,31 @@
+{%- comment -%}
+  Knopfreihe ueber der Produktliste: GT3, GT2, GT4, Bundles, Beginner.
+  Die Knoepfe kommen aus einem Menue (im Theme-Editor waehlbar). Gezeigt werden die
+  Unterpunkte des Menuepunkts, zu dem die aktuelle Kategorie gehoert.
+{%- endcomment -%}
+{%- for link in section.settings.menu.links -%}
+  {%- if link.child_active or link.active -%}
+    {%- if link.links.size > 1 -%}
+      <div class="section section--page-width">
+        <nav class="kategorie-leiste" aria-label="{{ link.title | escape }}">
+          {%- for kind in link.links -%}
+            <a href="{{ kind.url }}" class="{% if kind.active %}button{% else %}button-secondary{% endif %}" {% if kind.active %}aria-current="page"{% endif %}>{{ kind.title | escape }}</a>
+          {%- endfor -%}
+        </nav>
+      </div>
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+
+{% stylesheet %}
+  .kategorie-leiste { display: flex; flex-wrap: wrap; gap: 8px; padding-block: 0 20px; }
+  .kategorie-leiste a { padding: 8px 16px; min-height: 44px; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Kategorie-Leiste",
+  "settings": [{ "type": "link_list", "id": "menu", "label": "Menü", "default": "main-menu" }],
+  "presets": [{ "name": "Kategorie-Leiste" }]
+}
+{% endschema %}
