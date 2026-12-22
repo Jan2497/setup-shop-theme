@@ -1,0 +1,15 @@
+{%- comment -%}
+  Pflicht-Haken vor der Kasse. "required" sorgt dafuer, dass der Browser den Klick auf den
+  Kassen-Knopf stoppt, solange der Haken fehlt. Durch den Namen "attributes[...]" speichert
+  Shopify die Zustimmung mit in der Bestellung.
+{%- endcomment -%}
+<label class="widerruf-haken" style="--rw-akzent: {{ settings.color_palette.color4 }}; --rw-flaeche: {{ settings.color_palette.color2 }};">
+  <input type="checkbox" id="widerruf-haken" name="attributes[Widerruf]" value="Sofortiger Ausführung zugestimmt" form="cart-form" required data-skip-node-update>
+  <span>{{ settings.rw_widerruf_text | escape }}</span>
+</label>
+
+{% stylesheet %}
+  .widerruf-haken { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 10px; align-items: start; width: 100%; padding: 14px; border: 1px solid var(--rw-akzent); border-radius: 8px; background: var(--rw-flaeche); font-size: 0.875rem; line-height: 1.45; text-align: start; cursor: pointer; }
+  .widerruf-haken input { width: 20px; height: 20px; margin: 0; accent-color: var(--rw-akzent); }
+  .cart__ctas:has(.widerruf-haken input:not(:checked)) .cart__checkout-button { opacity: 0.45; }
+{% endstylesheet %}

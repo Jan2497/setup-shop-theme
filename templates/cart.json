@@ -16,7 +16,7 @@
           "type": "_cart-title",
           "static": true,
           "settings": {
-            "title": "Cart",
+            "title": "Warenkorb",
             "show_count": true,
             "type_preset": "h4",
             "alignment": "left",
@@ -32,7 +32,7 @@
           "static": true,
           "settings": {
             "gap": 24,
-            "image_ratio": "portrait",
+            "image_ratio": "square",
             "dividers": true,
             "vendor": false,
             "padding-block-start": 0,
@@ -53,13 +53,20 @@
             "border_radius": 0
           },
           "blocks": {}
+        },
+        "bundle_hinweis": {
+          "type": "bundle-hinweis",
+          "settings": {}
         }
       },
       "settings": {
         "section_width": "page-width",
         "padding-block-start": 24,
         "padding-block-end": 0
-      }
+      },
+      "block_order": [
+        "bundle_hinweis"
+      ]
     },
     "product_list_NNFgcy": {
       "type": "product-list",
@@ -100,7 +107,7 @@
               "type": "_product-list-text",
               "name": "t:names.collection_title",
               "settings": {
-                "text": "<h2>You may also like</h2>",
+                "text": "<h2>Passt dazu</h2>",
                 "width": "fit-content",
                 "max_width": "normal",
                 "alignment": "left",
@@ -125,7 +132,7 @@
               "type": "_product-list-button",
               "name": "t:names.product_list_button",
               "settings": {
-                "label": "View all",
+                "label": "Alle ansehen",
                 "open_in_new_tab": false,
                 "style_class": "button-unstyled",
                 "width": "fit-content",

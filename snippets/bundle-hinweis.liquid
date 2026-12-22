@@ -1,0 +1,41 @@
+{%- comment -%}
+  Bundle-Hinweis im Warenkorb.
+  Regel: Er erscheint, wenn ein GT3 Ultimate Pack im Korb liegt,
+  und verschwindet, sobald das GT3 Bundle oder das Elite Bundle im Korb liegt.
+  Welche Bundles das sind, steht in den Theme-Einstellungen unter Warenkorb.
+{%- endcomment -%}
+{%- liquid
+  assign bundle = settings.rw_bundle
+  assign treffer = 0
+  assign schon_drin = false
+  for item in cart.items
+    if item.product.handle == bundle.handle or item.product.handle == settings.rw_bundle_gross.handle
+      assign schon_drin = true
+    endif
+    if item.product.tags contains 'klasse-gt3' and item.product.tags contains 'paket-ultimate'
+      assign treffer = treffer | plus: 1
+      assign auto = item.product.title | split: ' · ' | first
+    endif
+  endfor
+  assign einzelwert = bundle.metafields.setup.einzelwert.value | times: 100
+  assign ersparnis = einzelwert | minus: bundle.price
+-%}
+{%- if bundle != blank and treffer > 0 and schon_drin == false -%}
+  <div class="bundle-hinweis" style="--rw-akzent: {{ settings.color_palette.color4 }}; --rw-auf-akzent: {{ settings.color_palette.background }}; --rw-flaeche: {{ settings.color_palette.color1 }};">
+    <p class="bundle-hinweis__titel h4">Alle {{ bundle.metafields.setup.anzahl_autos.value }} GT3-Autos im {{ bundle.title | split: ' · ' | first | escape }}</p>
+    <p class="bundle-hinweis__preis">
+      {%- if ersparnis > 0 -%}<span>einzeln <s>{{ einzelwert | money }}</s></span>{%- endif -%}
+      <strong>{{ bundle.price | money }}</strong>
+      {%- if ersparnis > 0 -%}<strong class="bundle-hinweis__sparen">Du sparst {{ ersparnis | money }}</strong>{%- endif -%}
+    </p>
+    <p>{% if treffer == 1 %}Dein Auto ({{ auto | escape }}) ist im Bundle schon mit drin.{% else %}Deine GT3-Autos sind im Bundle schon mit drin.{% endif %}</p>
+    <a class="button-secondary" href="{{ bundle.url }}">Zum Bundle</a>
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .bundle-hinweis { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin-block: 16px; padding: 20px; border: 1px solid var(--rw-akzent); border-radius: 12px; background: var(--rw-flaeche); }
+  .bundle-hinweis p { margin: 0; }
+  .bundle-hinweis__preis { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+  .bundle-hinweis__sparen { background: var(--rw-akzent); color: var(--rw-auf-akzent); padding: 3px 10px; border-radius: 6px; }
+{% endstylesheet %}

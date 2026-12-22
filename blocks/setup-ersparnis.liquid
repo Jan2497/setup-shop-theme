@@ -1,0 +1,33 @@
+{%- comment -%}
+  Zeigt bei Bundles, was die Autos einzeln kosten wuerden und wie viel man spart.
+  Quelle: Metafeld "Einzelwert" am Produkt. Ist es leer, erscheint hier nichts.
+{%- endcomment -%}
+{%- liquid
+  assign produkt = closest.product
+  assign einzelwert = produkt.metafields.setup.einzelwert.value | times: 100
+  assign preis = produkt.selected_or_first_available_variant.price
+  assign ersparnis = einzelwert | minus: preis
+-%}
+{%- if einzelwert > 0 and ersparnis > 0 -%}
+  <p class="setup-ersparnis" style="--rw-akzent: {{ settings.color_palette.color4 }}; --rw-auf-akzent: {{ settings.color_palette.background }};" {{ block.shopify_attributes }}>
+    <span class="setup-ersparnis__einzeln">{{ block.settings.text_einzeln | escape }} {{ einzelwert | money }}</span>
+    <strong class="setup-ersparnis__sparen">{{ block.settings.text_sparen | escape }} {{ ersparnis | money }}</strong>
+  </p>
+{%- endif -%}
+
+{% stylesheet %}
+  .setup-ersparnis { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0; }
+  .setup-ersparnis__einzeln { opacity: 0.75; }
+  .setup-ersparnis__sparen { background: var(--rw-akzent); color: var(--rw-auf-akzent); padding: 3px 10px; border-radius: 6px; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Bundle-Ersparnis",
+  "settings": [
+    { "type": "text", "id": "text_einzeln", "label": "Text vor dem Einzelwert", "default": "Einzeln gekauft" },
+    { "type": "text", "id": "text_sparen", "label": "Text vor der Ersparnis", "default": "Du sparst" }
+  ],
+  "presets": [{ "name": "Bundle-Ersparnis" }]
+}
+{% endschema %}

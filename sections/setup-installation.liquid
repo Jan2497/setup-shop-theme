@@ -1,0 +1,58 @@
+{%- comment -%}
+  Installation und Fragen unter dem Produkt. Texte im Theme-Editor aenderbar.
+  Erscheint nur bei ACC-Produkten, weil der Ordnerpfad nur fuer ACC stimmt.
+  Die Konsolen-Schritte erscheinen erst, wenn am Produkt "Konsolen-PDF enthalten" auf Ja steht.
+{%- endcomment -%}
+{%- assign m = product.metafields.setup -%}
+{%- if m.sim.value == 'ACC' -%}
+  <div class="section-background"></div>
+  <div class="section section--page-width">
+    <div class="setup-hilfe" id="installation" style="--rw-linie: {{ settings.color_palette.color3 }};">
+      <details open>
+        <summary><h2 class="h3">{{ section.settings.titel | escape }}</h2></summary>
+        <div class="setup-hilfe__inhalt rte">
+          <h3 class="h5">Am PC</h3>
+          {{ section.settings.pc }}
+          <h3 class="h5">Auf PlayStation und Xbox</h3>
+          {%- if m.konsole_pdf.value == true -%}
+            {{ section.settings.konsole }}
+          {%- else -%}
+            {{ section.settings.konsole_folgt }}
+          {%- endif -%}
+        </div>
+      </details>
+      {%- if m.anzahl_autos.value != blank -%}
+        <details>
+          <summary><h2 class="h3">{{ section.settings.fragen_titel | escape }}</h2></summary>
+          <div class="setup-hilfe__inhalt rte">{{ section.settings.fragen }}</div>
+        </details>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .setup-hilfe { max-width: 760px; padding-block: 24px; scroll-margin-top: 96px; }
+  .setup-hilfe details { border-top: 1px solid var(--rw-linie); }
+  .setup-hilfe details:last-child { border-bottom: 1px solid var(--rw-linie); }
+  .setup-hilfe summary { min-height: 44px; padding: 10px 0; cursor: pointer; }
+  .setup-hilfe summary h2 { display: inline; margin: 0; }
+  .setup-hilfe__inhalt { padding-bottom: 20px; }
+  .setup-hilfe__inhalt ol { padding-inline-start: 20px; }
+  .setup-hilfe__inhalt li { margin-block: 6px; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Installation (ACC)",
+  "settings": [
+    { "type": "text", "id": "titel", "label": "Titel", "default": "Installation" },
+    { "type": "richtext", "id": "pc", "label": "Schritte am PC" },
+    { "type": "richtext", "id": "konsole", "label": "Schritte auf der Konsole (mit PDF)" },
+    { "type": "richtext", "id": "konsole_folgt", "label": "Konsole, solange das PDF fehlt" },
+    { "type": "text", "id": "fragen_titel", "label": "Titel Fragen (nur Bundles)", "default": "Fragen" },
+    { "type": "richtext", "id": "fragen", "label": "Fragen (nur Bundles)" }
+  ],
+  "presets": [{ "name": "Installation (ACC)" }]
+}
+{% endschema %}

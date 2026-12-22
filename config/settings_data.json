@@ -92,7 +92,9 @@
     "palette_secondary_button_background": "{{ settings.color_palette.background }}",
     "palette_secondary_button_text": "{{ settings.color_palette.foreground }}",
     "palette_secondary_button_border": "{{ settings.color_palette.color3 }}",
-    "palette_input_background": "{{ settings.color_palette.color2 }}"
+    "palette_input_background": "{{ settings.color_palette.color2 }}",
+    "rw_bundle": "acc-gt3-bundle",
+    "rw_bundle_gross": "acc-elite-bundle"
   },
   "presets": {
     "Default": {

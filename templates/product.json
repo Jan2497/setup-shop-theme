@@ -148,11 +148,16 @@
                     "padding-inline-end": 0
                   },
                   "blocks": {}
+                },
+                "ersparnis": {
+                  "type": "setup-ersparnis",
+                  "settings": {}
                 }
               },
               "block_order": [
                 "text_xpVMaM",
-                "price_tVjtKg"
+                "price_tVjtKg",
+                "ersparnis"
               ]
             },
             "divider_VJhene": {
@@ -247,7 +252,7 @@
               "type": "text",
               "name": "Konsolen-Hinweis",
               "settings": {
-                "text": "<p><strong>Auf Konsole?</strong> Setup-Dateien lassen sich dort nicht importieren. Du überträgst die Werte von Hand und speicherst das Setup unter eigenem Namen. <a href=\"/pages/installation\">So geht's</a></p>",
+                "text": "<p><strong>Auf Konsole?</strong> Setup-Dateien lassen sich dort nicht importieren. Du überträgst die Werte von Hand und speicherst das Setup unter eigenem Namen. <a href=\"#installation\">So geht's</a></p>",
                 "type_preset": "rte",
                 "width": "100%",
                 "font_size": "0.875rem"
@@ -268,125 +273,8 @@
                   },
                   "blocks": {
                     "kacheln": {
-                      "type": "group",
-                      "name": "Kacheln",
-                      "settings": {
-                        "content_direction": "row",
-                        "vertical_on_mobile": false,
-                        "gap": 8
-                      },
-                      "blocks": {
-                        "k1": {
-                          "type": "group",
-                          "settings": {
-                            "gap": 2,
-                            "border": "solid",
-                            "border_width": 1,
-                            "border_radius": 8,
-                            "padding-block-start": 12,
-                            "padding-block-end": 12,
-                            "padding-inline-start": 12,
-                            "padding-inline-end": 12
-                          },
-                          "blocks": {
-                            "z": {
-                              "type": "text",
-                              "settings": {
-                                "text": "<h4>{{ closest.product.metafields.setup.anzahl_setups.value }}</h4>",
-                                "type_preset": "h4",
-                                "width": "100%"
-                              }
-                            },
-                            "l": {
-                              "type": "text",
-                              "settings": {
-                                "text": "<p>Setups</p>",
-                                "type_preset": "rte",
-                                "width": "100%"
-                              }
-                            }
-                          },
-                          "block_order": [
-                            "z",
-                            "l"
-                          ]
-                        },
-                        "k2": {
-                          "type": "group",
-                          "settings": {
-                            "gap": 2,
-                            "border": "solid",
-                            "border_width": 1,
-                            "border_radius": 8,
-                            "padding-block-start": 12,
-                            "padding-block-end": 12,
-                            "padding-inline-start": 12,
-                            "padding-inline-end": 12
-                          },
-                          "blocks": {
-                            "z": {
-                              "type": "text",
-                              "settings": {
-                                "text": "<h4>{{ closest.product.metafields.setup.anzahl_strecken.value }}</h4>",
-                                "type_preset": "h4",
-                                "width": "100%"
-                              }
-                            },
-                            "l": {
-                              "type": "text",
-                              "settings": {
-                                "text": "<p>Strecken</p>",
-                                "type_preset": "rte",
-                                "width": "100%"
-                              }
-                            }
-                          },
-                          "block_order": [
-                            "z",
-                            "l"
-                          ]
-                        },
-                        "k4": {
-                          "type": "group",
-                          "settings": {
-                            "gap": 2,
-                            "border": "solid",
-                            "border_width": 1,
-                            "border_radius": 8,
-                            "padding-block-start": 12,
-                            "padding-block-end": 12,
-                            "padding-inline-start": 12,
-                            "padding-inline-end": 12
-                          },
-                          "blocks": {
-                            "z": {
-                              "type": "text",
-                              "settings": {
-                                "text": "<h4>{{ closest.product.metafields.setup.spielversion.value }}</h4>",
-                                "type_preset": "h4",
-                                "width": "100%"
-                              }
-                            },
-                            "l": {
-                              "type": "text",
-                              "settings": {
-                                "text": "<p>Spielversion</p>",
-                                "type_preset": "rte",
-                                "width": "100%"
-                              }
-                            }
-                          },
-                          "block_order": [
-                            "z",
-                            "l"
-                          ]
-                        }
-                      },
-                      "block_order": [
-                        "k1",
-                        "k2",
-                        "k4"
-                      ]
+                      "type": "setup-kacheln",
+                      "settings": {}
                     }
                   },
                   "block_order": [
@@ -565,10 +453,22 @@
         "padding-block-start": 48,
         "padding-block-end": 48
       }
+    },
+    "installation": {
+      "type": "setup-installation",
+      "settings": {
+        "titel": "Installation",
+        "fragen_titel": "Fragen",
+        "pc": "<ol><li>Lade das ZIP nach dem Kauf aus deinem Kundenkonto herunter.</li><li>Entpacke es (Rechtsklick, dann „Alle extrahieren“).</li><li>Öffne in „Dokumente“ den Ordner „Assetto Corsa Competizione“ und darin „Setups“. Gibt es dort noch keinen Ordner „Setups“, leg ihn einfach selbst an.</li><li>Zieh die Auto-Ordner aus dem ZIP hinein. Die Strecken-Ordner sind schon drin, du musst nichts selbst anlegen. Gibt es ein Auto schon, fügt Windows die Strecken-Ordner zusammen. Deine eigenen Setups bleiben erhalten, solange sie anders heißen.</li><li>Starte ACC, wähle Auto und Strecke und öffne im Setup-Menü „Laden“. Dort stehen die neuen Setups.</li></ol>",
+        "konsole": "<ol><li>Öffne das Konsolen-PDF der Strecke, am Handy, Tablet oder ausgedruckt.</li><li>Wähle in ACC Auto und Strecke und öffne das Setup-Menü.</li><li>Übertrag die Werte Reiter für Reiter: Reifen, Elektronik, Mechanik, Dämpfer, Aero. Schwarz ist das Renn-Setup, orange steht, wo die Quali abweicht.</li><li>Speichere das Setup unter einem eigenen Namen. Dann musst du es beim nächsten Mal nicht neu eintippen.</li></ol>",
+        "konsole_folgt": "<p>Das Konsolen-PDF mit allen Werten zum Übertragen ist in Arbeit und in diesem Pack noch nicht enthalten.</p>",
+        "fragen": "<p><strong>Bekomme ich neue Autos dazu?</strong> Nein, das Bundle enthält genau die Autos aus der Beschreibung. Updates nach Patches gibt es 12 Monate lang.</p>"
+      }
     }
   },
   "order": [
     "main",
+    "installation",
     "product_recommendations_qggXJq"
   ]
 }

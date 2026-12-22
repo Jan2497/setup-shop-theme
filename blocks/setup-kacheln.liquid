@@ -1,0 +1,33 @@
+{%- comment -%}
+  Kacheln "Was ist drin". Alle Werte kommen aus den Metafeldern des Produkts.
+  Ist ein Metafeld leer, faellt die Kachel weg (z. B. "Autos" bei einem Einzel-Pack).
+{%- endcomment -%}
+{%- liquid
+  assign m = closest.product.metafields.setup
+  assign setups = m.anzahl_setups.value
+  if setups >= 1000
+    assign tausender = setups | divided_by: 1000
+    assign rest = setups | modulo: 1000 | prepend: '000' | slice: -3, 3
+    assign setups = tausender | append: '.' | append: rest
+  endif
+  assign typen = m.setup_typen.value | join: ' · '
+-%}
+<dl class="setup-kacheln" style="--rw-linie: {{ settings.color_palette.color3 }}; --rw-flaeche: {{ settings.color_palette.color1 }};" {{ block.shopify_attributes }}>
+  {%- if m.anzahl_autos.value != blank -%}<div><dt>Autos</dt><dd>{{ m.anzahl_autos.value }}</dd></div>{%- endif -%}
+  {%- if setups != blank -%}<div><dt>Setups</dt><dd>{{ setups }}</dd></div>{%- endif -%}
+  {%- if m.anzahl_strecken.value != blank -%}<div><dt>Strecken</dt><dd>{{ m.anzahl_strecken.value }}</dd></div>{%- endif -%}
+  {%- if m.spielversion.value != blank -%}<div><dt>Spielversion</dt><dd>{{ m.spielversion.value | escape }}</dd></div>{%- endif -%}
+  {%- if typen != blank -%}<div class="setup-kacheln__breit"><dt>Setup-Typen</dt><dd>{{ typen | escape }}</dd></div>{%- endif -%}
+</dl>
+
+{% stylesheet %}
+  .setup-kacheln { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; width: 100%; }
+  .setup-kacheln > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding: 12px; border: 1px solid var(--rw-linie); border-radius: 8px; background: var(--rw-flaeche); }
+  .setup-kacheln dt { opacity: 0.75; }
+  .setup-kacheln dd { margin: 0; font-family: var(--font-heading--family); font-style: var(--font-heading--style); font-weight: var(--font-heading--weight); font-size: 1.5rem; line-height: 1.2; }
+  .setup-kacheln__breit { grid-column: 1 / -1; }
+{% endstylesheet %}
+
+{% schema %}
+{ "name": "Was ist drin (Kacheln)", "settings": [], "presets": [{ "name": "Was ist drin (Kacheln)" }] }
+{% endschema %}
