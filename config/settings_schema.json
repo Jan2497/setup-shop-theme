@@ -1639,6 +1639,12 @@
         "type": "product",
         "id": "rw_bundle_gross",
         "label": "Hinweis auch ausblenden bei diesem Bundle"
+      },
+      {
+        "type": "text",
+        "id": "rw_steuerhinweis",
+        "label": "Steuerhinweis am Preis und im Warenkorb",
+        "info": "Leer lassen, dann zeigt Shopify wieder Inkl. Steuern an."
       }
     ]
   },

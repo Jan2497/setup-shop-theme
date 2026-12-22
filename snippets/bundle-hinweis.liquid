@@ -21,21 +21,24 @@
   assign ersparnis = einzelwert | minus: bundle.price
 -%}
 {%- if bundle != blank and treffer > 0 and schon_drin == false -%}
-  <div class="bundle-hinweis" style="--rw-akzent: {{ settings.color_palette.color4 }}; --rw-auf-akzent: {{ settings.color_palette.background }}; --rw-flaeche: {{ settings.color_palette.color1 }};">
-    <p class="bundle-hinweis__titel h4">Alle {{ bundle.metafields.setup.anzahl_autos.value }} GT3-Autos im {{ bundle.title | split: ' · ' | first | escape }}</p>
+  <div class="bundle-hinweis" style="--rw-akzent: {{ settings.color_palette.color4 }}; --rw-auf-akzent: {{ settings.color_palette.background }}; --rw-flaeche: {{ settings.color_palette.color2 }};">
+    {%- if ersparnis > 0 -%}<strong class="bundle-hinweis__sparen">Du sparst {{ ersparnis | money }}</strong>{%- endif -%}
+    <p class="bundle-hinweis__titel h3">{{ bundle.title | split: ' · ' | first | escape }}: alle {{ bundle.metafields.setup.anzahl_autos.value }} GT3-Autos</p>
     <p class="bundle-hinweis__preis">
-      {%- if ersparnis > 0 -%}<span>einzeln <s>{{ einzelwert | money }}</s></span>{%- endif -%}
       <strong>{{ bundle.price | money }}</strong>
-      {%- if ersparnis > 0 -%}<strong class="bundle-hinweis__sparen">Du sparst {{ ersparnis | money }}</strong>{%- endif -%}
+      {%- if ersparnis > 0 -%}<span>statt einzeln <s>{{ einzelwert | money }}</s></span>{%- endif -%}
     </p>
-    <p>{% if treffer == 1 %}Dein Auto ({{ auto | escape }}) ist im Bundle schon mit drin.{% else %}Deine GT3-Autos sind im Bundle schon mit drin.{% endif %}</p>
-    <a class="button-secondary" href="{{ bundle.url }}">Zum Bundle</a>
+    <p>{% if treffer == 1 %}{{ auto | escape }} ist schon mit drin.{% else %}Deine GT3-Autos sind schon mit drin.{% endif %}</p>
+    <a class="button bundle-hinweis__knopf" href="{{ bundle.url }}">Zum {{ bundle.title | split: ' · ' | first | escape }}</a>
   </div>
 {%- endif -%}
 
 {% stylesheet %}
-  .bundle-hinweis { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin-block: 16px; padding: 20px; border: 1px solid var(--rw-akzent); border-radius: 12px; background: var(--rw-flaeche); }
+  .bundle-hinweis { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin-block: 0 20px; padding: 20px; border: 2px solid var(--rw-akzent); border-radius: 12px; background: var(--rw-flaeche); }
+  .cart-page__more-blocks .bundle-hinweis { margin-block: 24px; }
   .bundle-hinweis p { margin: 0; }
-  .bundle-hinweis__preis { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
-  .bundle-hinweis__sparen { background: var(--rw-akzent); color: var(--rw-auf-akzent); padding: 3px 10px; border-radius: 6px; }
+  .bundle-hinweis__preis { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+  .bundle-hinweis__preis strong { font-size: 1.5rem; }
+  .bundle-hinweis__sparen { background: var(--rw-akzent); color: var(--rw-auf-akzent); padding: 4px 12px; border-radius: 6px; }
+  .bundle-hinweis__knopf { width: 100%; text-align: center; }
 {% endstylesheet %}

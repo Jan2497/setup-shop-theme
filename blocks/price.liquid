@@ -59,7 +59,9 @@
 
   {% if block_settings.show_tax_info %}
     <div class="tax-note">
-      {%- if cart.duties_included and cart.taxes_included -%}
+      {%- if settings.rw_steuerhinweis != blank -%}
+        {{ settings.rw_steuerhinweis | escape }}
+      {%- elsif cart.duties_included and cart.taxes_included -%}
         {{ 'content.duties_and_taxes_included' | t }}
       {%- elsif cart.taxes_included -%}
         {{ 'content.taxes_included' | t }}

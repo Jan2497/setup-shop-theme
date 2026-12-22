@@ -94,7 +94,8 @@
     "palette_secondary_button_border": "{{ settings.color_palette.color3 }}",
     "palette_input_background": "{{ settings.color_palette.color2 }}",
     "rw_bundle": "acc-gt3-bundle",
-    "rw_bundle_gross": "acc-elite-bundle"
+    "rw_bundle_gross": "acc-elite-bundle",
+    "rw_steuerhinweis": "Gemäß § 19 UStG wird keine Umsatzsteuer berechnet."
   },
   "presets": {
     "Default": {
