@@ -1,5 +1,5 @@
 {%- comment -%}
-  Banner unter der Produktliste. Erscheint nur in der Kategorie, die im Theme-Editor gewaehlt ist.
+  Banner ueber der Produktliste. Erscheint nur in der Kategorie, die im Theme-Editor gewaehlt ist.
 {%- endcomment -%}
 {%- liquid
   assign bundle = section.settings.bundle
@@ -25,7 +25,7 @@
 {%- endif -%}
 
 {% stylesheet %}
-  .bundle-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; margin-block: 24px 48px; padding: 24px; border: 1px solid var(--rw-linie); border-radius: 12px; background: var(--rw-flaeche); }
+  .bundle-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-block: 16px 8px; padding: 16px 24px; border: 1px solid var(--rw-linie); border-radius: 12px; background: var(--rw-flaeche); }
   .bundle-banner :is(h2, p) { margin: 0; }
   .bundle-banner__spruch { font-weight: 700; padding-top: 6px; }
   .bundle-banner__preis { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }

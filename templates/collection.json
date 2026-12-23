@@ -239,7 +239,7 @@
   "order": [
     "section",
     "leiste",
-    "main",
-    "banner"
+    "banner",
+    "main"
   ]
 }
