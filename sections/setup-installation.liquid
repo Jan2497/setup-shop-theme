@@ -1,6 +1,6 @@
 {%- comment -%}
   Installation und Fragen unter dem Produkt. Texte im Theme-Editor aenderbar.
-  Erscheint nur bei ACC-Produkten, weil der Ordnerpfad nur fuer ACC stimmt.
+  Bei ACC mit den Schritten fuer PC und Konsole, bei LMU mit eigenem Text.
   Die Konsolen-Schritte erscheinen erst, wenn am Produkt "Konsolen-PDF enthalten" auf Ja steht.
 {%- endcomment -%}
 {%- assign m = product.metafields.setup -%}
@@ -29,6 +29,16 @@
       {%- endif -%}
     </div>
   </div>
+{%- elsif m.sim.value == 'LMU' and section.settings.lmu != blank -%}
+  <div class="section-background"></div>
+  <div class="section section--page-width">
+    <div class="setup-hilfe" id="installation" style="--rw-linie: {{ settings.color_palette.color3 }};">
+      <details open>
+        <summary><h2 class="h3">{{ section.settings.titel | escape }}</h2></summary>
+        <div class="setup-hilfe__inhalt rte">{{ section.settings.lmu }}</div>
+      </details>
+    </div>
+  </div>
 {%- endif -%}
 
 {% stylesheet %}
@@ -44,15 +54,16 @@
 
 {% schema %}
 {
-  "name": "Installation (ACC)",
+  "name": "Installation",
   "settings": [
     { "type": "text", "id": "titel", "label": "Titel", "default": "Installation" },
     { "type": "richtext", "id": "pc", "label": "Schritte am PC" },
     { "type": "richtext", "id": "konsole", "label": "Schritte auf der Konsole (mit PDF)" },
     { "type": "richtext", "id": "konsole_folgt", "label": "Konsole, solange das PDF fehlt" },
+    { "type": "richtext", "id": "lmu", "label": "Schritte bei LMU" },
     { "type": "text", "id": "fragen_titel", "label": "Titel Fragen (nur Bundles)", "default": "Fragen" },
     { "type": "richtext", "id": "fragen", "label": "Fragen (nur Bundles)" }
   ],
-  "presets": [{ "name": "Installation (ACC)" }]
+  "presets": [{ "name": "Installation" }]
 }
 {% endschema %}

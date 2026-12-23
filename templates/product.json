@@ -249,13 +249,11 @@
               "blocks": {}
             },
             "konsole": {
-              "type": "text",
-              "name": "Konsolen-Hinweis",
+              "type": "setup-sim-text",
+              "name": "Konsolen-Hinweis (ACC)",
               "settings": {
-                "text": "<p><strong>Auf Konsole?</strong> Setup-Dateien lassen sich dort nicht importieren. Du überträgst die Werte von Hand und speicherst das Setup unter eigenem Namen. <a href=\"#installation\">So geht's</a></p>",
-                "type_preset": "rte",
-                "width": "100%",
-                "font_size": "0.875rem"
+                "sim": "ACC",
+                "text": "<p><strong>Auf Konsole?</strong> Setup-Dateien lassen sich dort nicht importieren. Du überträgst die Werte von Hand und speicherst das Setup unter eigenem Namen. <a href=\"#installation\">So geht's</a></p>"
               }
             },
             "inhalt": {
@@ -462,7 +460,8 @@
         "pc": "<ol><li>Lade das ZIP nach dem Kauf aus deinem Kundenkonto herunter.</li><li>Entpacke es (Rechtsklick, dann „Alle extrahieren“).</li><li>Öffne in „Dokumente“ den Ordner „Assetto Corsa Competizione“ und darin „Setups“. Gibt es dort noch keinen Ordner „Setups“, leg ihn einfach selbst an.</li><li>Zieh die Auto-Ordner aus dem ZIP hinein. Die Strecken-Ordner sind schon drin, du musst nichts selbst anlegen. Gibt es ein Auto schon, fügt Windows die Strecken-Ordner zusammen. Deine eigenen Setups bleiben erhalten, solange sie anders heißen.</li><li>Starte ACC, wähle Auto und Strecke und öffne im Setup-Menü „Laden“. Dort stehen die neuen Setups.</li></ol>",
         "konsole": "<ol><li>Öffne das Konsolen-PDF der Strecke, am Handy, Tablet oder ausgedruckt.</li><li>Wähle in ACC Auto und Strecke und öffne das Setup-Menü.</li><li>Übertrag die Werte Reiter für Reiter: Reifen, Elektronik, Mechanik, Dämpfer, Aero. Schwarz ist das Renn-Setup, orange steht, wo die Quali abweicht.</li><li>Speichere das Setup unter einem eigenen Namen. Dann musst du es beim nächsten Mal nicht neu eintippen.</li></ol>",
         "konsole_folgt": "<p>Das Konsolen-PDF mit allen Werten zum Übertragen ist in Arbeit und in diesem Pack noch nicht enthalten.</p>",
-        "fragen": "<p><strong>Bekomme ich neue Autos dazu?</strong> Nein, das Bundle enthält genau die Autos aus der Beschreibung. Updates nach Patches gibt es 12 Monate lang.</p>"
+        "fragen": "<p><strong>Bekomme ich neue Autos dazu?</strong> Nein, das Bundle enthält genau die Autos aus der Beschreibung. Updates nach Patches gibt es 12 Monate lang.</p>",
+        "lmu": "<p>Das Pack ist noch in Arbeit. So wird die Installation am PC ablaufen:</p><ol><li>Lade das ZIP nach dem Kauf aus deinem Kundenkonto herunter und entpacke es.</li><li>Öffne den Spielordner: in Steam Rechtsklick auf Le Mans Ultimate, dann „Verwalten“ und „Lokale Dateien durchsuchen“.</li><li>Öffne dort nacheinander „UserData“, „player“ und „Settings“. Hier hat jede Strecke ihren eigenen Ordner.</li><li>Zieh die Strecken-Ordner aus dem ZIP hinein. Deine eigenen Setups bleiben erhalten, solange sie anders heißen.</li><li>Starte LMU, wähle Auto und Strecke und lade das Setup in der Garage.</li></ol>"
       }
     }
   },

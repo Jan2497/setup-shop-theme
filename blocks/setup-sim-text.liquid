@@ -1,0 +1,28 @@
+{%- comment -%}
+  Text, der nur bei Produkten einer bestimmten Sim erscheint.
+  Beispiel: Der Konsolen-Hinweis passt nur zu ACC.
+{%- endcomment -%}
+{%- if closest.product.metafields.setup.sim.value == block.settings.sim -%}
+  <div class="setup-sim-text rte" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
+{%- endif -%}
+
+{% stylesheet %}
+  .setup-sim-text { width: 100%; font-size: 0.875rem; }
+  .setup-sim-text p { margin: 0; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Text je Sim",
+  "settings": [
+    { "type": "select", "id": "sim", "label": "Nur bei dieser Sim zeigen", "default": "ACC",
+      "options": [
+        { "value": "ACC", "label": "ACC" },
+        { "value": "LMU", "label": "LMU" },
+        { "value": "AC EVO", "label": "AC EVO" }
+      ] },
+    { "type": "richtext", "id": "text", "label": "Text" }
+  ],
+  "presets": [{ "name": "Text je Sim" }]
+}
+{% endschema %}

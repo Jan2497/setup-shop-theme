@@ -1,6 +1,6 @@
 {%- comment -%}
   Bundle-Hinweis im Warenkorb.
-  Regel: Er erscheint, wenn ein GT3 Ultimate Pack im Korb liegt,
+  Regel: Er erscheint, wenn ein GT3 Ultimate Pack fuer ACC im Korb liegt,
   und verschwindet, sobald das GT3 Bundle oder das Elite Bundle im Korb liegt.
   Welche Bundles das sind, steht in den Theme-Einstellungen unter Warenkorb.
 {%- endcomment -%}
@@ -12,7 +12,7 @@
     if item.product.handle == bundle.handle or item.product.handle == settings.rw_bundle_gross.handle
       assign schon_drin = true
     endif
-    if item.product.tags contains 'klasse-gt3' and item.product.tags contains 'paket-ultimate'
+    if item.product.tags contains 'sim-acc' and item.product.tags contains 'klasse-gt3' and item.product.tags contains 'paket-ultimate'
       assign treffer = treffer | plus: 1
       assign auto = item.product.title | split: ' · ' | first
     endif

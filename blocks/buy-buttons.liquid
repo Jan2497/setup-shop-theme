@@ -28,6 +28,9 @@
     elsif inventory_managed and inventory_quantity <= 0 and inventory_policy == 'deny' or quantity_rule_soldout
       assign can_add_to_cart = false
       assign add_to_cart_text = 'products.product.sold_out' | t
+      if product.tags contains 'in-arbeit'
+        assign add_to_cart_text = 'products.product.in_arbeit' | t
+      endif
     else
       assign can_add_to_cart = false
       assign add_to_cart_text = 'products.product.unavailable' | t

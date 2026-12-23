@@ -195,13 +195,8 @@
               "blocks": {}
             },
             "info": {
-              "type": "text",
-              "name": "Strecken und Setups",
-              "settings": {
-                "text": "<p>{{ closest.product.metafields.setup.anzahl_strecken.value }} Strecken · {{ closest.product.metafields.setup.anzahl_setups.value }} Setups</p>",
-                "type_preset": "rte",
-                "width": "100%"
-              }
+              "type": "setup-karteninfo",
+              "settings": {}
             }
           },
           "block_order": [

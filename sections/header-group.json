@@ -17,8 +17,8 @@
         "announcement_BxgCk9": {
           "type": "_announcement",
           "settings": {
-            "text": "Welcome to RennWelten Setups!",
-            "link": "",
+            "text": "In Arbeit: 10 GT3-Packs für Le Mans Ultimate",
+            "link": "shopify://collections/lmu-gt3",
             "font": "var(--font-subheading--family)",
             "font_size": "0.75rem",
             "weight": "",

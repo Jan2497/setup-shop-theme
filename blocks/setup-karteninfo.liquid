@@ -1,0 +1,29 @@
+{%- comment -%}
+  Zeile auf der Produktkarte: "25 Strecken · 155 Setups".
+  Fehlen die Zahlen am Produkt (z. B. weil das Pack noch in Arbeit ist),
+  erscheinen stattdessen die Setup-Typen, z. B. "Esports · Safe".
+{%- endcomment -%}
+{%- liquid
+  assign m = closest.product.metafields.setup
+  assign typen = m.setup_typen.value | join: ' · '
+-%}
+{%- if m.anzahl_strecken.value != blank and m.anzahl_setups.value != blank -%}
+  <p class="setup-karteninfo" {{ block.shopify_attributes }}>{{ m.anzahl_strecken.value }} {{ block.settings.text_strecken | escape }} · {{ m.anzahl_setups.value }} {{ block.settings.text_setups | escape }}</p>
+{%- elsif typen != blank -%}
+  <p class="setup-karteninfo" {{ block.shopify_attributes }}>{{ typen | escape }}</p>
+{%- endif -%}
+
+{% stylesheet %}
+  .setup-karteninfo { margin: 0; width: 100%; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Strecken und Setups",
+  "settings": [
+    { "type": "text", "id": "text_strecken", "label": "Wort nach der Streckenzahl", "default": "Strecken" },
+    { "type": "text", "id": "text_setups", "label": "Wort nach der Setup-Zahl", "default": "Setups" }
+  ],
+  "presets": [{ "name": "Strecken und Setups" }]
+}
+{% endschema %}

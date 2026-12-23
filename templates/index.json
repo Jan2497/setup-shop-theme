@@ -455,7 +455,7 @@
         },
         "lmu_row": {
           "type": "group",
-          "name": "Kacheln (Platzhalter bis Produkte da sind)",
+          "name": "Kacheln",
           "settings": {
             "content_direction": "row",
             "vertical_on_mobile": true,
@@ -465,118 +465,108 @@
           },
           "blocks": {
             "l_m4": {
-              "type": "group",
-              "name": "BMW M4 LMGT3 (Platzhalter)",
+              "type": "product-card",
               "settings": {
-                "gap": 8,
-                "border": "solid",
-                "border_width": 1,
-                "border_radius": 8,
-                "padding-block-start": 24,
-                "padding-block-end": 24,
-                "padding-inline-start": 24,
-                "padding-inline-end": 24
+                "product": "lmu-bmw-m4-lmgt3",
+                "product_card_gap": 8,
+                "width": "custom",
+                "custom_width": 23
               },
               "blocks": {
-                "t": {
-                  "type": "text",
+                "g": {
+                  "type": "_product-card-gallery",
                   "settings": {
-                    "text": "<h3>BMW M4 LMGT3 · LMU</h3>",
-                    "type_preset": "h3",
-                    "width": "100%"
+                    "image_ratio": "square"
                   }
                 },
-                "x": {
-                  "type": "text",
+                "t": {
+                  "type": "product-title",
+                  "settings": {}
+                },
+                "p": {
+                  "type": "price",
                   "settings": {
-                    "text": "<p>In Arbeit</p>",
-                    "type_preset": "rte",
-                    "width": "100%"
+                    "show_installments": false
                   }
                 }
               },
               "block_order": [
+                "g",
                 "t",
-                "x"
+                "p"
               ]
             },
             "l_mc": {
-              "type": "group",
-              "name": "McLaren 720S LMGT3 Evo (Platzhalter)",
+              "type": "product-card",
               "settings": {
-                "gap": 8,
-                "border": "solid",
-                "border_width": 1,
-                "border_radius": 8,
-                "padding-block-start": 24,
-                "padding-block-end": 24,
-                "padding-inline-start": 24,
-                "padding-inline-end": 24
+                "product": "lmu-mclaren-720s-lmgt3",
+                "product_card_gap": 8,
+                "width": "custom",
+                "custom_width": 23
               },
               "blocks": {
-                "t": {
-                  "type": "text",
+                "g": {
+                  "type": "_product-card-gallery",
                   "settings": {
-                    "text": "<h3>McLaren 720S LMGT3 Evo · LMU</h3>",
-                    "type_preset": "h3",
-                    "width": "100%"
+                    "image_ratio": "square"
                   }
                 },
-                "x": {
-                  "type": "text",
+                "t": {
+                  "type": "product-title",
+                  "settings": {}
+                },
+                "p": {
+                  "type": "price",
                   "settings": {
-                    "text": "<p>In Arbeit</p>",
-                    "type_preset": "rte",
-                    "width": "100%"
+                    "show_installments": false
                   }
                 }
               },
               "block_order": [
+                "g",
                 "t",
-                "x"
+                "p"
               ]
             },
             "l_lx": {
-              "type": "group",
-              "name": "Lexus RC F LMGT3 (Platzhalter)",
+              "type": "product-card",
               "settings": {
-                "gap": 8,
-                "border": "solid",
-                "border_width": 1,
-                "border_radius": 8,
-                "padding-block-start": 24,
-                "padding-block-end": 24,
-                "padding-inline-start": 24,
-                "padding-inline-end": 24
+                "product": "lmu-lexus-rc-f-lmgt3",
+                "product_card_gap": 8,
+                "width": "custom",
+                "custom_width": 23
               },
               "blocks": {
-                "t": {
-                  "type": "text",
+                "g": {
+                  "type": "_product-card-gallery",
                   "settings": {
-                    "text": "<h3>Lexus RC F LMGT3 · LMU</h3>",
-                    "type_preset": "h3",
-                    "width": "100%"
+                    "image_ratio": "square"
                   }
                 },
-                "x": {
-                  "type": "text",
+                "t": {
+                  "type": "product-title",
+                  "settings": {}
+                },
+                "p": {
+                  "type": "price",
                   "settings": {
-                    "text": "<p>In Arbeit</p>",
-                    "type_preset": "rte",
-                    "width": "100%"
+                    "show_installments": false
                   }
                 }
               },
               "block_order": [
+                "g",
                 "t",
-                "x"
+                "p"
               ]
             },
             "lmu_all": {
               "type": "group",
               "name": "Link-Kachel",
               "settings": {
+                "content_direction": "column",
                 "gap": 12,
+                "vertical_alignment_flex_direction_column": "center",
                 "border": "solid",
                 "border_width": 1,
                 "border_radius": 8,
@@ -584,10 +574,12 @@
                 "padding-block-start": 24,
                 "padding-block-end": 24,
                 "padding-inline-start": 24,
-                "padding-inline-end": 24
+                "padding-inline-end": 24,
+                "width": "custom",
+                "custom_width": 23
               },
               "blocks": {
-                "t": {
+                "at": {
                   "type": "text",
                   "settings": {
                     "text": "<h3>Alle LMU Setups</h3>",
@@ -595,18 +587,18 @@
                     "width": "100%"
                   }
                 },
-                "x": {
+                "ax": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>LMGT3 Bundle folgt</p>",
+                    "text": "<p>10 LMGT3-Autos, gerade in Arbeit</p>",
                     "type_preset": "rte",
                     "width": "100%"
                   }
                 }
               },
               "block_order": [
-                "t",
-                "x"
+                "at",
+                "ax"
               ]
             }
           },

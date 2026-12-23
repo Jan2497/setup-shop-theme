@@ -28,6 +28,12 @@
     inset-inline-end: calc(var(--badge-inset) + var(--padding-inline-end));
   }
 
+  /* "In Arbeit" sitzt tiefer, damit es den Autonamen auf dem Produktbild nicht verdeckt */
+  .product-badges.product-badges--in-arbeit {
+    top: 27%;
+    bottom: auto;
+  }
+
   .product-badges__badge {
     --badge-font-size: var(--font-size--xs);
 
