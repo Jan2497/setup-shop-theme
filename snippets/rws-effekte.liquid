@@ -1,0 +1,145 @@
+{%- doc -%}
+  RennWelten Setups: leichte Effekte für den ganzen Shop (26.12.2026).
+
+  1. Titelbild fährt beim Laden langsam heran
+  2. Karten und Texte gleiten beim Scrollen herein
+  3. Karten und Link-Kacheln reagieren auf die Maus
+  4. Knöpfe geben beim Drücken nach
+
+  An/aus: Theme-Einstellungen > Animationen > "RennWelten Effekte".
+  Wer im Gerät "weniger Bewegung" eingestellt hat, sieht keine Animation.
+
+  @example
+  {% render 'rws-effekte' %}
+{%- enddoc -%}
+
+{% if settings.rws_effekte %}
+  {% style %}
+    :root {
+      --rws-kurve: cubic-bezier(0.16, 1, 0.3, 1);
+      --rws-akzent: var(--color-primary-button-background);
+    }
+
+    /* Link-Kacheln: ruhiger Rand statt hartem Weiß, leicht abgesetzte Fläche */
+    main .group-block:has(> .group-block__link) {
+      border-color: rgb(255 255 255 / 0.28);
+      background-color: rgb(255 255 255 / 0.05);
+      transition: border-color 200ms var(--rws-kurve), background-color 200ms var(--rws-kurve), translate 200ms var(--rws-kurve);
+    }
+
+    main .group-block:has(> .group-block__link:focus-visible) {
+      border-color: var(--rws-akzent);
+    }
+
+    main .product-card .card-gallery {
+      transition: box-shadow 200ms var(--rws-kurve);
+    }
+
+    /* 3. Reaktion auf die Maus (nur Geräte mit Maus) */
+    @media (any-pointer: fine) {
+      main .group-block:has(> .group-block__link):hover {
+        border-color: var(--rws-akzent);
+        background-color: rgb(255 255 255 / 0.08);
+      }
+
+      main .product-card:hover .card-gallery {
+        box-shadow: 0 0 0 2px var(--rws-akzent), 0 14px 30px rgb(0 0 0 / 0.45);
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      /* 1. Titelbild */
+      main .hero__media {
+        animation: rws-heranfahren 1600ms var(--rws-kurve) both;
+      }
+
+      main .hero__media-grid {
+        overflow: hidden;
+      }
+
+      @keyframes rws-heranfahren {
+        from { scale: 1.07; }
+        to { scale: 1; }
+      }
+
+      /* 2. Startzustand beim Scrollen. Die Klasse setzt nur das Skript unten:
+            Läuft es nicht, bleibt alles normal sichtbar. */
+      .rws-wartet {
+        opacity: 0;
+      }
+
+      /* 4. Knöpfe geben nach */
+      :is(.button, .button-secondary, .button-custom):not(.button-unstyled) {
+        transition: color var(--animation-speed) var(--animation-easing),
+          box-shadow var(--animation-speed) var(--animation-easing),
+          background-color var(--animation-speed) var(--animation-easing),
+          scale 120ms var(--rws-kurve);
+      }
+
+      :is(.button, .button-secondary, .button-custom):not(.button-unstyled, :disabled, [aria-disabled='true']):active {
+        scale: 0.97;
+      }
+
+      main .group-block:has(> .group-block__link:active),
+      main .product-card:active {
+        scale: 0.985;
+      }
+
+      @media (any-pointer: fine) {
+        main .group-block:has(> .group-block__link):hover {
+          translate: 0 -4px;
+        }
+      }
+    }
+  {% endstyle %}
+
+  {% unless request.design_mode %}
+    <script>
+      // Karten und Texte gleiten beim Scrollen herein.
+      document.addEventListener('DOMContentLoaded', function () {
+        // Kein Effekt, wenn das Gerät "weniger Bewegung" wünscht oder der Browser zu alt ist
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (!('IntersectionObserver' in window)) return;
+
+        // Diese Elemente bekommen den Effekt. Der erste Abschnitt jeder Seite bleibt ausgenommen.
+        const abschnitt = 'main .shopify-section:not(:first-child) ';
+        const auswahl = ['.product-card', '.group-block:has(> .group-block__link)', '.text-block']
+          .map(function (teil) { return abschnitt + teil; })
+          .join(',');
+
+        // Nur Elemente unterhalb des sichtbaren Bereichs, und nichts doppelt
+        const elemente = Array.from(document.querySelectorAll(auswahl)).filter(function (element) {
+          const steckt_in_anderem = element.parentElement.closest('.product-card, .group-block:has(> .group-block__link)');
+          return !steckt_in_anderem && element.getBoundingClientRect().top > window.innerHeight;
+        });
+
+        const beobachter = new IntersectionObserver(function (eintraege) {
+          let nummer = 0;
+          eintraege.forEach(function (eintrag) {
+            if (!eintrag.isIntersecting) return;
+            const element = eintrag.target;
+            beobachter.unobserve(element);
+            // Elemente nebeneinander kommen kurz nacheinander (höchstens 5 Stufen)
+            const pause = Math.min(nummer, 5) * 60;
+            nummer = nummer + 1;
+            element.animate(
+              [{ opacity: 0, translate: '0 20px' }, { opacity: 1, translate: '0 0' }],
+              { duration: 450, delay: pause, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'backwards' }
+            );
+            element.classList.remove('rws-wartet');
+          });
+        }, { rootMargin: '0px 0px -8% 0px' });
+
+        elemente.forEach(function (element) {
+          element.classList.add('rws-wartet');
+          beobachter.observe(element);
+        });
+
+        // Sicherheitsnetz: Beim Drucken ist alles sichtbar
+        window.addEventListener('beforeprint', function () {
+          elemente.forEach(function (element) { element.classList.remove('rws-wartet'); });
+        });
+      });
+    </script>
+  {% endunless %}
+{% endif %}

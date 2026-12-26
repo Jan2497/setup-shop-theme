@@ -1173,6 +1173,13 @@
         ],
         "default": "lift",
         "info": "t:info.hover_effects"
+      },
+      {
+        "type": "checkbox",
+        "id": "rws_effekte",
+        "label": "RennWelten Effekte",
+        "info": "Titelbild, Einblenden beim Scrollen, Reaktion von Karten und Knöpfen",
+        "default": true
       }
     ]
   },
