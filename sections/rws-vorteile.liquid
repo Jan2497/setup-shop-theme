@@ -3,7 +3,7 @@
   <ul class="rws-breite rws-vorteile__liste">
     {%- for block in section.blocks -%}
       <li class="rws-vorteil rws-auftritt" {{ block.shopify_attributes }}>
-        <svg viewBox="0 0 32 32" width="40" height="40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square">
+        <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square">
           {%- case block.settings.icon -%}
             {%- when 'liste' -%}
               <path d="M5 4h22v24H5zM10 11h2M16 11h6M10 16h2M16 16h6M10 21h2M16 21h6"/>
@@ -31,18 +31,18 @@
     grid-template-columns: repeat(4, 1fr);
     gap: 32px;
     margin-block: 0;
-    padding-block: 36px;
+    padding-block: 18px;
     list-style: none;
   }
 
   .rws-vorteil {
     display: flex;
     align-items: center;
-    gap: 18px;
+    gap: 12px;
     font-family: var(--font-heading--family);
     font-style: var(--font-heading--style);
     font-weight: var(--font-heading--weight);
-    font-size: clamp(1.25rem, 1.7vw, 1.625rem);
+    font-size: 1.1875rem;
     line-height: 1.1;
   }
 
@@ -54,8 +54,8 @@
   @media screen and (max-width: 989px) {
     .rws-vorteile__liste {
       grid-template-columns: 1fr 1fr;
-      gap: 24px 16px;
-      padding-block: 28px;
+      gap: 12px 16px;
+      padding-block: 16px;
     }
 
     .rws-vorteil {
@@ -63,8 +63,8 @@
     }
 
     .rws-vorteil svg {
-      width: 32px;
-      height: 32px;
+      width: 24px;
+      height: 24px;
     }
   }
 {% endstylesheet %}

@@ -41,7 +41,7 @@
 
   .rws-h2 {
     margin: 0;
-    font-size: clamp(2.25rem, 4vw, 3.5rem);
+    font-size: clamp(1.875rem, 2.8vw, 2.5rem);
     line-height: 1;
     text-wrap: balance;
   }
@@ -52,7 +52,7 @@
     display: flex;
     align-items: center;
     overflow: hidden;
-    min-height: clamp(560px, calc(100svh - 120px), 960px);
+    min-height: clamp(380px, 52svh, 520px);
     background: var(--rws-dunkel);
   }
 
@@ -82,21 +82,21 @@
 
   .rws-hero__text {
     max-width: 36rem;
-    padding-block: 48px;
+    padding-block: 32px;
   }
 
   main .rws-hero__titel {
-    margin: 0 0 28px;
+    margin: 0 0 18px;
     max-width: 5.7em;
-    font-size: clamp(2.9rem, 5.7vw, 6.5rem);
+    font-size: clamp(2.4rem, 4.6vw, 5rem);
     line-height: 0.94;
     text-wrap: balance;
   }
 
   .rws-hero__unterzeile {
     max-width: 30rem;
-    margin: 0 0 32px;
-    font-size: 1.125rem;
+    margin: 0 0 22px;
+    font-size: 1.0625rem;
     line-height: 1.55;
     text-wrap: pretty;
   }
@@ -108,12 +108,15 @@
   }
 
   .rws-hero__knoepfe > a {
-    padding: 15px 28px;
+    padding: 12px 24px;
     font-size: 1.0625rem;
   }
 
   .rws-hero__knoepfe > .rws-hero__knopf-2 {
-    background-color: rgb(18 20 22 / 0.55);
+    border: 0;
+    box-shadow: none;
+    color: #071c1e;
+    background-color: #12b5bf;
   }
 
   @media screen and (max-width: 749px) {
@@ -128,7 +131,7 @@
 
     .rws-hero__bild {
       inset: 0 0 auto;
-      height: 330px;
+      height: 230px;
     }
 
     .rws-hero__img {
@@ -140,16 +143,16 @@
     }
 
     .rws-hero__text {
-      padding-block: 286px 32px;
+      padding-block: 196px 24px;
     }
 
     main .rws-hero__titel {
       max-width: none;
-      margin-bottom: 20px;
+      margin-bottom: 14px;
     }
 
     .rws-hero__unterzeile {
-      margin-bottom: 24px;
+      margin-bottom: 18px;
       font-size: 1rem;
     }
 
@@ -193,11 +196,11 @@
       .rws-hero__bild {
         animation: rws-hero-tiefe linear both;
         animation-timeline: scroll();
-        animation-range: 0 900px;
+        animation-range: 0 600px;
       }
 
       @keyframes rws-hero-tiefe {
-        to { translate: 0 110px; }
+        to { translate: 0 60px; }
       }
     }
   }

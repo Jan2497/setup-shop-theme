@@ -22,39 +22,6 @@
         "link_2": "shopify://collections/lmu-gt3"
       }
     },
-    "simwahl": {
-      "type": "rws-sims",
-      "name": "Start: Sim-Auswahl",
-      "settings": {
-        "note": "<strong>AC EVO</strong> · coming soon"
-      },
-      "blocks": {
-        "s_acc": {
-          "type": "sim",
-          "settings": {
-            "position": 45,
-            "title": "ACC",
-            "text": "GT3, GT2, GT4, Bundles und Beginner Packs",
-            "link": "shopify://collections/acc-gt3",
-            "image": "shopify://shop_images/start-acc-ferrari-296.jpg"
-          }
-        },
-        "s_lmu": {
-          "type": "sim",
-          "settings": {
-            "image": "shopify://shop_images/2399420_20260304102132_1.png",
-            "position": 50,
-            "title": "LMU",
-            "text": "10 LMGT3-Autos, gerade in Arbeit",
-            "link": "shopify://collections/lmu-gt3"
-          }
-        }
-      },
-      "block_order": [
-        "s_acc",
-        "s_lmu"
-      ]
-    },
     "leiste": {
       "type": "rws-vorteile",
       "name": "Start: Vorteile",
@@ -98,281 +65,131 @@
     },
     "acc": {
       "type": "rws-bundles",
-      "name": "Start: ACC Bundles",
+      "name": "Start: ACC",
       "settings": {
-        "heading": "ACC Bundles"
+        "badge": "ACC",
+        "heading": "Assetto Corsa Competizione",
+        "text": "25 Strecken in jedem Pack, Nordschleife inklusive",
+        "link_text": "Alle ACC Setups",
+        "link": "shopify://collections/acc-gt3"
       },
       "blocks": {
-        "gt3": {
-          "type": "bundle",
+        "beg": {
+          "type": "pack",
           "settings": {
-            "product": "acc-gt3-bundle",
-            "text": "14 GT3-Autos, 2.110 Setups auf 25 Strecken.",
-            "button": "Zum GT3 Bundle"
-          }
-        },
-        "elite": {
-          "type": "bundle",
-          "settings": {
-            "product": "acc-elite-bundle",
-            "text": "21 Autos aus GT3, GT2 und GT4, 3.139 Setups auf 25 Strecken.",
-            "button": "Zum Elite Bundle"
-          }
-        },
-        "beginner": {
-          "type": "link",
-          "settings": {
-            "title": "Neu im Simracing?",
-            "text": "Die Beginner Packs sind für den Einstieg gedacht: einfache, stabile Setups für ein Auto.",
+            "product": "acc-bmw-m4-gt3-beginner",
+            "from": false,
+            "image": "shopify://shop_images/start-hero-bmw-m4.jpg",
+            "title": "Beginner Pack",
+            "setups": "51 bis 75 Setups",
+            "info": "Ein Auto. Einfache, stabile Setups für den Einstieg, für Quali und Rennen, bei fast allen Autos auch für Regen.",
+            "button": "Auto wählen",
             "link": "shopify://collections/acc-beginner"
           }
         },
-        "alle": {
-          "type": "link",
+        "ult": {
+          "type": "pack",
           "settings": {
-            "title": "Alle ACC Setups",
-            "text": "GT3, GT2, GT4, Bundles und Beginner Packs",
+            "product": "acc-alpine-a110-gt4",
+            "from": true,
+            "image": "shopify://shop_images/start-acc-ferrari-296.jpg",
+            "title": "Ultimate Pack",
+            "setups": "102 bis 198 Setups",
+            "info": "Ein Auto. Safe und Esports, jeweils für Quali und Rennen, dazu in der Regel Regen-Setups.",
+            "button": "Auto wählen",
             "link": "shopify://collections/acc-gt3"
+          }
+        },
+        "gt3": {
+          "type": "pack",
+          "settings": {
+            "product": "acc-gt3-bundle",
+            "from": false,
+            "title": "GT3 Bundle",
+            "setups": "2.110 Setups",
+            "info": "Alle 14 GT3-Autos als Ultimate Pack.",
+            "button": "Ansehen"
+          }
+        },
+        "elite": {
+          "type": "pack",
+          "settings": {
+            "product": "acc-elite-bundle",
+            "from": false,
+            "title": "Elite Bundle",
+            "setups": "3.139 Setups",
+            "info": "Alle GT3-, GT2- und GT4-Autos als Ultimate Pack.",
+            "button": "Ansehen"
+          }
+        },
+        "w1": {
+          "type": "weiteres",
+          "settings": {
+            "product": "acc-gt4-bundle",
+            "info": "648 Setups, 4 Autos"
+          }
+        },
+        "w2": {
+          "type": "weiteres",
+          "settings": {
+            "product": "acc-jdm-bundle",
+            "info": "459 Setups, 3 Autos"
+          }
+        },
+        "w3": {
+          "type": "weiteres",
+          "settings": {
+            "product": "acc-gt2-bundle",
+            "info": "381 Setups, 3 Autos"
+          }
+        },
+        "w4": {
+          "type": "weiteres",
+          "settings": {
+            "product": "acc-nos-bundle",
+            "info": "194 Setups, nur Nordschleife"
+          }
+        },
+        "w5": {
+          "type": "weiteres",
+          "settings": {
+            "product": "acc-beginner-gt3-bundle",
+            "info": "975 Setups, 13 Autos"
           }
         }
       },
       "block_order": [
+        "beg",
+        "ult",
         "gt3",
         "elite",
-        "beginner",
-        "alle"
+        "w1",
+        "w2",
+        "w3",
+        "w4",
+        "w5"
       ]
     },
     "lmu": {
-      "type": "section",
+      "type": "rws-lmu",
       "name": "Start: LMU",
       "settings": {
-        "content_direction": "column",
-        "gap": 24,
-        "section_width": "page-width",
-        "padding-block-start": 32,
-        "padding-block-end": 48
-      },
-      "blocks": {
-        "lmu_h": {
-          "type": "text",
-          "settings": {
-            "text": "<h2>LMU</h2>",
-            "type_preset": "h2",
-            "width": "100%"
-          }
-        },
-        "lmu_row": {
-          "type": "group",
-          "name": "Kacheln",
-          "settings": {
-            "content_direction": "row",
-            "vertical_on_mobile": true,
-            "gap": 16,
-            "horizontal_alignment": "space-between",
-            "vertical_alignment": "flex-start"
-          },
-          "blocks": {
-            "l_m4": {
-              "type": "product-card",
-              "settings": {
-                "product": "lmu-bmw-m4-lmgt3",
-                "product_card_gap": 8,
-                "width": "custom",
-                "custom_width": 23
-              },
-              "blocks": {
-                "g": {
-                  "type": "_product-card-gallery",
-                  "settings": {
-                    "image_ratio": "square"
-                  }
-                },
-                "t": {
-                  "type": "product-title",
-                  "settings": {}
-                },
-                "p": {
-                  "type": "price",
-                  "settings": {
-                    "show_installments": false
-                  }
-                }
-              },
-              "block_order": [
-                "g",
-                "t",
-                "p"
-              ]
-            },
-            "l_mc": {
-              "type": "product-card",
-              "settings": {
-                "product": "lmu-mclaren-720s-lmgt3",
-                "product_card_gap": 8,
-                "width": "custom",
-                "custom_width": 23
-              },
-              "blocks": {
-                "g": {
-                  "type": "_product-card-gallery",
-                  "settings": {
-                    "image_ratio": "square"
-                  }
-                },
-                "t": {
-                  "type": "product-title",
-                  "settings": {}
-                },
-                "p": {
-                  "type": "price",
-                  "settings": {
-                    "show_installments": false
-                  }
-                }
-              },
-              "block_order": [
-                "g",
-                "t",
-                "p"
-              ]
-            },
-            "l_lx": {
-              "type": "product-card",
-              "settings": {
-                "product": "lmu-lexus-rc-f-lmgt3",
-                "product_card_gap": 8,
-                "width": "custom",
-                "custom_width": 23
-              },
-              "blocks": {
-                "g": {
-                  "type": "_product-card-gallery",
-                  "settings": {
-                    "image_ratio": "square"
-                  }
-                },
-                "t": {
-                  "type": "product-title",
-                  "settings": {}
-                },
-                "p": {
-                  "type": "price",
-                  "settings": {
-                    "show_installments": false
-                  }
-                }
-              },
-              "block_order": [
-                "g",
-                "t",
-                "p"
-              ]
-            },
-            "lmu_all": {
-              "type": "group",
-              "name": "Link-Kachel",
-              "settings": {
-                "content_direction": "column",
-                "gap": 12,
-                "vertical_alignment_flex_direction_column": "center",
-                "border": "solid",
-                "border_width": 1,
-                "border_radius": 8,
-                "link": "shopify://collections/lmu-gt3",
-                "padding-block-start": 24,
-                "padding-block-end": 24,
-                "padding-inline-start": 24,
-                "padding-inline-end": 24,
-                "width": "custom",
-                "custom_width": 23
-              },
-              "blocks": {
-                "at": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<h3>Alle LMU Setups</h3>",
-                    "type_preset": "h3",
-                    "width": "100%"
-                  }
-                },
-                "ax": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>10 LMGT3-Autos, gerade in Arbeit</p>",
-                    "type_preset": "rte",
-                    "width": "100%"
-                  }
-                }
-              },
-              "block_order": [
-                "at",
-                "ax"
-              ]
-            }
-          },
-          "block_order": [
-            "l_m4",
-            "l_mc",
-            "l_lx",
-            "lmu_all"
-          ]
-        }
-      },
-      "block_order": [
-        "lmu_h",
-        "lmu_row"
-      ]
-    },
-    "video": {
-      "type": "section",
-      "name": "Start: Erklärvideo",
-      "settings": {
-        "content_direction": "column",
-        "gap": 16,
-        "section_width": "page-width",
-        "padding-block-start": 48,
-        "padding-block-end": 48
-      },
-      "blocks": {
-        "vh": {
-          "type": "text",
-          "settings": {
-            "text": "<h2>Trailbraking erklärt</h2>",
-            "type_preset": "h2",
-            "width": "100%"
-          }
-        },
-        "vx": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Das Prinzip im Video, die fertigen Werte im Shop.</p>",
-            "type_preset": "rte",
-            "width": "100%"
-          }
-        },
-        "vv": {
-          "type": "video",
-          "settings": {
-            "source": "url",
-            "aspect_ratio": "16/9",
-            "video_url": "https://www.youtube.com/watch?v=GfUOuUwbjtg"
-          }
-        }
-      },
-      "block_order": [
-        "vh",
-        "vx",
-        "vv"
-      ]
+        "badge": "LMU",
+        "heading": "Le Mans Ultimate",
+        "status": "In Arbeit",
+        "text": "10 LMGT3-Autos, gerade in Arbeit und noch nicht kaufbar:",
+        "collection": "lmu-gt3",
+        "image": "shopify://shop_images/2399420_20260304102132_1.png"
+      }
     },
     "howto": {
       "type": "rws-schritte",
       "name": "Start: So funktioniert's",
       "settings": {
         "heading": "So funktioniert's",
-        "button": "Zur Installationsanleitung",
-        "link": "shopify://pages/installation"
+        "numbers": true,
+        "dark": true,
+        "links": "<a href=\"/pages/installation\">Zur Installationsanleitung</a> · <a href=\"https://www.youtube.com/watch?v=GfUOuUwbjtg\">Video auf YouTube: Trailbraking erklärt</a>"
       },
       "blocks": {
         "s1": {
@@ -402,15 +219,51 @@
         "s2",
         "s3"
       ]
+    },
+    "arten": {
+      "type": "rws-schritte",
+      "name": "Start: Setup-Arten",
+      "settings": {
+        "heading": "Welches Setup passt zu dir?",
+        "numbers": false,
+        "dark": false
+      },
+      "blocks": {
+        "a1": {
+          "type": "schritt",
+          "settings": {
+            "title": "Beginner",
+            "text": "Auf Stabilität gebaut. Für den Einstieg oder ein neues Auto."
+          }
+        },
+        "a2": {
+          "type": "schritt",
+          "settings": {
+            "title": "Safe",
+            "text": "Schnell und gutmütig. Damit fängst du im Ultimate Pack am besten an."
+          }
+        },
+        "a3": {
+          "type": "schritt",
+          "settings": {
+            "title": "Esports",
+            "text": "Holt am meisten heraus, verlangt aber mehr vom Fahrer."
+          }
+        }
+      },
+      "block_order": [
+        "a1",
+        "a2",
+        "a3"
+      ]
     }
   },
   "order": [
     "hero",
-    "simwahl",
     "leiste",
     "acc",
+    "arten",
     "lmu",
-    "video",
     "howto"
   ]
 }

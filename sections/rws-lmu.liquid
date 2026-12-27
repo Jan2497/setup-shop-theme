@@ -1,0 +1,133 @@
+{%- comment -%}
+  RennWelten Setups: Bereich für eine Simulation in Arbeit (27.12.2026).
+  Türkis, damit er sich klar vom orangen ACC-Bereich abhebt.
+  Die Autos kommen automatisch aus der gewählten Kollektion.
+{%- endcomment -%}
+<div class="rws-lmu">
+  <div class="rws-breite rws-lmu__innen">
+    <div class="rws-lmu__text">
+      <div class="rws-kopf">
+        <span class="rws-marke rws-marke--tuerkis">{{ section.settings.badge }}</span>
+        <h2 class="rws-h2">{{ section.settings.heading }}</h2>
+        <span class="rws-lmu__stand">{{ section.settings.status }}</span>
+      </div>
+      <p class="rws-lmu__zeile">{{ section.settings.text }}</p>
+      <ul class="rws-lmu__autos">
+        {%- for product in section.settings.collection.products limit: 12 -%}
+          <li><a href="{{ product.url }}">{{ product.title | split: ' · ' | first }}</a></li>
+        {%- endfor -%}
+      </ul>
+    </div>
+    <div class="rws-lmu__bild">
+      {%- if section.settings.image != blank -%}
+        {{ section.settings.image | image_url: width: 1200 | image_tag: widths: '400, 700, 1000, 1200', sizes: '(max-width: 749px) 100vw, 40vw', loading: 'lazy' }}
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .rws-lmu {
+    border-top: 4px solid #12b5bf;
+    background: #0b2427;
+  }
+
+  .rws-lmu__innen {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    align-items: center;
+    gap: 40px;
+    padding-block: 32px;
+  }
+
+  .rws-lmu .rws-kopf {
+    margin-bottom: 12px;
+  }
+
+  .rws-lmu__stand {
+    padding: 5px 10px;
+    border: 1px solid #12b5bf;
+    border-radius: 4px;
+    font-size: 0.875rem;
+    line-height: 1.2;
+    color: #5fd9e0;
+  }
+
+  .rws-lmu__zeile {
+    margin: 0 0 14px;
+    line-height: 1.5;
+  }
+
+  .rws-lmu__autos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 0 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .rws-lmu__autos a {
+    display: block;
+    padding-block: 7px;
+    color: inherit;
+    font-size: 0.9375rem;
+    text-decoration: none;
+  }
+
+  .rws-lmu__autos a:hover {
+    color: #5fd9e0;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .rws-lmu__autos a:focus-visible {
+    outline: 3px solid #12b5bf;
+    outline-offset: 2px;
+  }
+
+  .rws-lmu__bild img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 280px;
+    border-radius: 8px;
+    object-fit: cover;
+  }
+
+  @media screen and (max-width: 749px) {
+    .rws-lmu__innen {
+      grid-template-columns: 1fr;
+      gap: 16px;
+      padding-block: 24px;
+    }
+
+    .rws-lmu__autos {
+      grid-template-columns: 1fr 1fr;
+      gap: 0 16px;
+    }
+
+    .rws-lmu__bild {
+      order: -1;
+    }
+
+    .rws-lmu__bild img {
+      height: 150px;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "RWS Sim in Arbeit",
+  "settings": [
+    { "type": "text", "id": "badge", "label": "Marke (kurz)", "default": "LMU" },
+    { "type": "text", "id": "heading", "label": "Überschrift", "default": "Le Mans Ultimate" },
+    { "type": "text", "id": "status", "label": "Stand", "default": "In Arbeit" },
+    { "type": "text", "id": "text", "label": "Text" },
+    { "type": "collection", "id": "collection", "label": "Kollektion mit den Autos" },
+    { "type": "image_picker", "id": "image", "label": "Bild" }
+  ],
+  "presets": [{ "name": "RWS Sim in Arbeit" }]
+}
+{% endschema %}

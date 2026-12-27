@@ -1,230 +1,336 @@
 {%- comment -%}
-  RennWelten Setups: große Bundle-Karten und Link-Kacheln.
-  Bild, Name und Preis kommen direkt aus dem Produkt.
+  RennWelten Setups: Packs im Vergleich (27.12.2026).
+  Vier Karten nebeneinander, darunter eine kurze Liste weiterer Bundles.
+  Der Preis kommt immer aus dem gewählten Produkt.
 {%- endcomment -%}
-<div class="rws-breite rws-bundles">
-  {%- if section.settings.heading != blank -%}
-    <h2 class="rws-h2 rws-auftritt">{{ section.settings.heading }}</h2>
-  {%- endif -%}
-  <div class="rws-bundles__reihe">
+<div class="rws-breite rws-packs">
+  <div class="rws-kopf">
+    <span class="rws-marke rws-marke--orange">{{ section.settings.badge }}</span>
+    <h2 class="rws-h2">{{ section.settings.heading }}</h2>
+    <p class="rws-kopf__text">{{ section.settings.text }}</p>
+    {%- if section.settings.link_text != blank -%}
+      <a class="rws-kopf__link" href="{{ section.settings.link }}">{{ section.settings.link_text }}</a>
+    {%- endif -%}
+  </div>
+
+  <div class="rws-packs__reihe">
     {%- for block in section.blocks -%}
-      {%- case block.type -%}
-        {%- when 'bundle' -%}
-          {%- assign product = block.settings.product -%}
-          {%- if product != blank -%}
-            <a class="rws-bundle rws-auftritt" href="{{ product.url }}" {{ block.shopify_attributes }}>
-              <span class="rws-bundle__bild">
-                {%- if product.featured_image != blank -%}
-                  {{ product.featured_image | image_url: width: 1200 | image_tag: widths: '400, 700, 900, 1200', sizes: '(max-width: 749px) 100vw, 50vw', loading: 'lazy' }}
-                {%- endif -%}
+      {%- if block.type == 'pack' -%}
+        {%- assign product = block.settings.product -%}
+        {%- assign ziel = block.settings.link | default: product.url -%}
+        {%- assign bild = block.settings.image | default: product.featured_image -%}
+        <a class="rws-pack rws-auftritt" href="{{ ziel }}" {{ block.shopify_attributes }}>
+          <span class="rws-pack__bild">
+            {%- if bild != blank -%}
+              {{ bild | image_url: width: 900 | image_tag: widths: '240, 400, 700, 900', sizes: '(max-width: 749px) 110px, 25vw', loading: 'lazy' }}
+            {%- endif -%}
+          </span>
+          <span class="rws-pack__text">
+            <h3 class="rws-pack__titel">{{ block.settings.title }}</h3>
+            <strong class="rws-pack__zahl">{{ block.settings.setups }}</strong>
+            <span class="rws-pack__info">{{ block.settings.info }}</span>
+            <span class="rws-pack__fuss">
+              <span class="rws-pack__preis">
+                {%- if block.settings.from -%}<small>ab</small>{%- endif %}
+                {{ product.price_max | money -}}
               </span>
-              <span class="rws-bundle__text">
-                <h3 class="rws-bundle__titel">{{ product.title }}</h3>
-                <span class="rws-bundle__zeile">{{ block.settings.text }}</span>
-                <span class="rws-bundle__fuss">
-                  <span class="rws-bundle__preis">{{ product.price | money }}</span>
-                  <span class="button rws-bundle__knopf">{{ block.settings.button }}</span>
-                </span>
-              </span>
-            </a>
-          {%- endif -%}
-        {%- when 'link' -%}
-          <a class="rws-weg rws-auftritt" href="{{ block.settings.link }}" {{ block.shopify_attributes }}>
-            <span>
-              <h3 class="rws-weg__titel">{{ block.settings.title }}</h3>
-              <span class="rws-weg__zeile">{{ block.settings.text }}</span>
+              <span class="rws-pack__knopf">{{ block.settings.button }}</span>
             </span>
-            <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-          </a>
-      {%- endcase -%}
+          </span>
+        </a>
+      {%- endif -%}
     {%- endfor -%}
   </div>
+
+  <ul class="rws-weitere">
+    {%- for block in section.blocks -%}
+      {%- if block.type == 'weiteres' and block.settings.product != blank -%}
+        <li {{ block.shopify_attributes }}>
+          <a href="{{ block.settings.product.url }}">
+            <strong>{{ block.settings.product.title | split: ' · ' | first }}</strong>
+            <span>{{ block.settings.info }}</span>
+            <b>{{ block.settings.product.price_max | money }}</b>
+          </a>
+        </li>
+      {%- endif -%}
+    {%- endfor -%}
+  </ul>
 </div>
 
 {% stylesheet %}
-  .rws-bundles {
-    padding-block: 80px 56px;
+  .rws-packs {
+    padding-block: 40px 36px;
   }
 
-  .rws-bundles__reihe {
+  /* Kopfzeile eines Bereichs: farbige Marke, Name, Kurzinfo, Link */
+  .rws-kopf {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    margin-bottom: 20px;
+  }
+
+  .rws-marke {
+    padding: 7px 14px 6px;
+    border-radius: 4px;
+    font-family: var(--font-heading--family);
+    font-style: var(--font-heading--style);
+    font-weight: 800;
+    font-size: 1.75rem;
+    line-height: 1;
+    color: #121416;
+  }
+
+  .rws-marke--orange {
+    background: var(--rws-orange);
+  }
+
+  .rws-marke--tuerkis {
+    background: #12b5bf;
+  }
+
+  .rws-kopf__text {
+    margin: 0;
+    color: var(--rws-grau);
+  }
+
+  .rws-kopf__link {
+    margin-left: auto;
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .rws-packs__reihe {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-    margin-top: 32px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
   }
 
-  .rws-bundle {
+  .rws-pack {
     display: flex;
     flex-direction: column;
     overflow: hidden;
     border-radius: 8px;
+    border-top: 4px solid var(--rws-orange);
     color: inherit;
     text-decoration: none;
     background: var(--rws-flaeche);
+    transition: box-shadow 200ms;
   }
 
-  .rws-bundle__bild {
+  .rws-pack__bild {
     display: block;
     overflow: hidden;
-    aspect-ratio: 1;
+    aspect-ratio: 16 / 8;
     background: var(--rws-linie);
   }
 
-  .rws-bundle__bild img {
+  .rws-pack__bild img {
     display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: 50% 45%;
   }
 
-  .rws-bundle__text {
+  .rws-pack__text {
     display: flex;
     flex: 1;
     flex-direction: column;
-    gap: 10px;
-    padding: 28px;
+    gap: 6px;
+    padding: 16px 18px 18px;
   }
 
-  .rws-bundle__titel,
-  .rws-weg__titel {
+  .rws-pack__titel {
     margin: 0;
-    font-size: clamp(1.75rem, 2.4vw, 2.25rem);
+    font-size: 1.625rem;
     line-height: 1;
   }
 
-  .rws-bundle__zeile,
-  .rws-weg__zeile {
-    line-height: 1.5;
+  .rws-pack__zahl {
+    font-size: 1.0625rem;
+    color: #ff8243;
+  }
+
+  .rws-pack__info {
+    font-size: 0.9375rem;
+    line-height: 1.45;
     text-wrap: pretty;
   }
 
-  .rws-bundle__fuss {
+  .rws-pack__fuss {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 8px;
     margin-top: auto;
-    padding-top: 14px;
+    padding-top: 12px;
   }
 
-  .rws-bundle__preis {
+  .rws-pack__preis {
     font-family: var(--font-heading--family);
     font-style: var(--font-heading--style);
     font-weight: var(--font-heading--weight);
-    font-size: 2.25rem;
+    font-size: 1.75rem;
     line-height: 1;
+    white-space: nowrap;
   }
 
-  .rws-bundle__knopf {
-    padding: 14px 24px;
+  .rws-pack__preis small {
+    font-size: 1.125rem;
   }
 
-  .rws-weg {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    padding: 28px;
-    border: 1px solid var(--rws-linie);
-    border-radius: 8px;
+  .rws-pack__knopf {
+    padding: 9px 14px;
+    border-radius: 6px;
+    font-size: 0.9375rem;
+    color: #121416;
+    background: var(--rws-orange);
+  }
+
+  .rws-weitere {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 0 24px;
+    margin: 20px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .rws-weitere a {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2px 10px;
+    padding-block: 10px;
+    border-top: 1px solid var(--rws-linie);
     color: inherit;
+    font-size: 0.9375rem;
+    line-height: 1.35;
     text-decoration: none;
   }
 
-  .rws-weg__titel {
-    margin-bottom: 8px;
+  .rws-weitere span {
+    grid-column: 1;
+    grid-row: 2;
+    color: var(--rws-grau);
   }
 
-  .rws-weg svg {
-    flex: none;
-    color: var(--rws-orange);
-  }
-
-  .rws-bundle,
-  .rws-weg {
-    transition: box-shadow 200ms, border-color 200ms, background-color 200ms;
-  }
-
-  .rws-bundle:focus-visible,
-  .rws-weg:focus-visible {
+  .rws-pack:focus-visible,
+  .rws-weitere a:focus-visible,
+  .rws-kopf__link:focus-visible {
     outline: 3px solid var(--rws-orange);
     outline-offset: 3px;
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .rws-bundle__bild img {
-      transition: scale 700ms cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .rws-weg svg {
-      transition: translate 300ms cubic-bezier(0.16, 1, 0.3, 1);
+    .rws-pack__bild img {
+      transition: scale 600ms cubic-bezier(0.16, 1, 0.3, 1);
     }
   }
 
   @media (any-pointer: fine) {
-    .rws-bundle:hover {
+    .rws-pack:hover {
       box-shadow: 0 0 0 2px var(--rws-orange);
     }
 
-    .rws-bundle:hover .rws-bundle__bild img {
-      scale: 1.04;
+    .rws-pack:hover .rws-pack__bild img {
+      scale: 1.05;
     }
 
-    .rws-weg:hover {
-      border-color: var(--rws-orange);
-      background: var(--rws-flaeche);
+    .rws-weitere a:hover strong {
+      text-decoration: underline;
     }
+  }
 
-    .rws-weg:hover svg {
-      translate: 6px 0;
+  @media screen and (max-width: 1099px) {
+    .rws-packs__reihe {
+      grid-template-columns: 1fr 1fr;
     }
   }
 
   @media screen and (max-width: 749px) {
-    .rws-bundles {
-      padding-block: 48px 32px;
+    .rws-packs {
+      padding-block: 28px 24px;
     }
 
-    .rws-bundles__reihe {
+    .rws-kopf__text {
+      width: 100%;
+      font-size: 0.9375rem;
+    }
+
+    .rws-kopf__link {
+      margin-left: 0;
+    }
+
+    .rws-packs__reihe {
       grid-template-columns: 1fr;
-      gap: 12px;
-      margin-top: 20px;
+      gap: 10px;
     }
 
-    .rws-bundle__text,
-    .rws-weg {
-      padding: 20px;
+    .rws-pack {
+      flex-direction: row;
+      border-top: 0;
+      border-left: 4px solid var(--rws-orange);
+    }
+
+    .rws-pack__bild {
+      flex: none;
+      width: 104px;
+      aspect-ratio: auto;
+    }
+
+    .rws-pack__text {
+      padding: 12px 14px;
+      gap: 4px;
+    }
+
+    .rws-pack__titel {
+      font-size: 1.375rem;
+    }
+
+    .rws-pack__preis {
+      font-size: 1.5rem;
     }
   }
 {% endstylesheet %}
 
 {% schema %}
 {
-  "name": "RWS Bundles",
+  "name": "RWS Packs",
   "settings": [
-    { "type": "text", "id": "heading", "label": "Überschrift", "default": "ACC Bundles" }
+    { "type": "text", "id": "badge", "label": "Marke (kurz)", "default": "ACC" },
+    { "type": "text", "id": "heading", "label": "Überschrift", "default": "Assetto Corsa Competizione" },
+    { "type": "text", "id": "text", "label": "Kurzinfo" },
+    { "type": "text", "id": "link_text", "label": "Link: Text" },
+    { "type": "url", "id": "link", "label": "Link: Ziel" }
   ],
   "blocks": [
     {
-      "type": "bundle",
-      "name": "Bundle",
+      "type": "pack",
+      "name": "Pack-Karte",
       "settings": [
-        { "type": "product", "id": "product", "label": "Produkt" },
-        { "type": "text", "id": "text", "label": "Zeile unter dem Namen" },
-        { "type": "text", "id": "button", "label": "Knopf", "default": "Ansehen" }
+        { "type": "product", "id": "product", "label": "Produkt (liefert den Preis)" },
+        { "type": "checkbox", "id": "from", "label": "\"ab\" vor dem Preis", "default": false },
+        { "type": "image_picker", "id": "image", "label": "Bild (leer = Produktbild)" },
+        { "type": "text", "id": "title", "label": "Name", "default": "Pack" },
+        { "type": "text", "id": "setups", "label": "Anzahl Setups" },
+        { "type": "textarea", "id": "info", "label": "Kurzinfo" },
+        { "type": "text", "id": "button", "label": "Knopf", "default": "Ansehen" },
+        { "type": "url", "id": "link", "label": "Link (leer = Produktseite)" }
       ]
     },
     {
-      "type": "link",
-      "name": "Link-Kachel",
+      "type": "weiteres",
+      "name": "Weiteres Bundle",
       "settings": [
-        { "type": "text", "id": "title", "label": "Titel", "default": "Alle Setups" },
-        { "type": "text", "id": "text", "label": "Text" },
-        { "type": "url", "id": "link", "label": "Link" }
+        { "type": "product", "id": "product", "label": "Produkt" },
+        { "type": "text", "id": "info", "label": "Kurzinfo" }
       ]
     }
   ],
-  "presets": [{ "name": "RWS Bundles", "blocks": [{ "type": "bundle" }, { "type": "bundle" }] }]
+  "presets": [{ "name": "RWS Packs", "blocks": [{ "type": "pack" }, { "type": "pack" }] }]
 }
 {% endschema %}
