@@ -1,8 +1,4 @@
-{%- comment -%}
-  RennWelten Setups: Packs im Vergleich (27.12.2026).
-  Vier Karten nebeneinander, darunter eine kurze Liste weiterer Bundles.
-  Der Preis kommt immer aus dem gewählten Produkt.
-{%- endcomment -%}
+{%- comment -%} RennWelten Setups: Bereich einer Simulation mit Pack-Karten (ACC) {%- endcomment -%}
 <div class="rws-breite rws-packs">
   <div class="rws-kopf">
     <span class="rws-marke rws-marke--orange">{{ section.settings.badge }}</span>
@@ -12,82 +8,46 @@
       <a class="rws-kopf__link" href="{{ section.settings.link }}">{{ section.settings.link_text }}</a>
     {%- endif -%}
   </div>
-
   <div class="rws-packs__reihe">
     {%- for block in section.blocks -%}
-      {%- if block.type == 'pack' -%}
-        {%- assign product = block.settings.product -%}
-        {%- assign ziel = block.settings.link | default: product.url -%}
-        {%- assign bild = block.settings.image | default: product.featured_image -%}
-        <a class="rws-pack rws-auftritt" href="{{ ziel }}" {{ block.shopify_attributes }}>
-          <span class="rws-pack__bild">
-            {%- if bild != blank -%}
-              {{ bild | image_url: width: 900 | image_tag: widths: '240, 400, 700, 900', sizes: '(max-width: 749px) 110px, 25vw', loading: 'lazy' }}
-            {%- endif -%}
-          </span>
-          <span class="rws-pack__text">
-            <h3 class="rws-pack__titel">{{ block.settings.title }}</h3>
-            <strong class="rws-pack__zahl">{{ block.settings.setups }}</strong>
-            <span class="rws-pack__info">{{ block.settings.info }}</span>
-            <span class="rws-pack__fuss">
-              <span class="rws-pack__preis">
-                {%- if block.settings.from -%}<small>ab</small>{%- endif %}
-                {{ product.price_max | money -}}
-              </span>
-              <span class="rws-pack__knopf">{{ block.settings.button }}</span>
-            </span>
-          </span>
-        </a>
-      {%- endif -%}
+      {%- render 'rws-pack-karte', block: block, farbe: 'acc' -%}
     {%- endfor -%}
   </div>
-
-  <ul class="rws-weitere">
-    {%- for block in section.blocks -%}
-      {%- if block.type == 'weiteres' and block.settings.product != blank -%}
-        <li {{ block.shopify_attributes }}>
-          <a href="{{ block.settings.product.url }}">
-            <strong>{{ block.settings.product.title | split: ' · ' | first }}</strong>
-            <span>{{ block.settings.info }}</span>
-            <b>{{ block.settings.product.price_max | money }}</b>
-          </a>
-        </li>
-      {%- endif -%}
-    {%- endfor -%}
-  </ul>
 </div>
 
 {% stylesheet %}
   .rws-packs {
-    padding-block: 40px 36px;
+    padding-block: 48px;
   }
 
-  /* Kopfzeile eines Bereichs: farbige Marke, Name, Kurzinfo, Link */
+  /* Kopfzeile eines Bereichs: Marke, Name, Kurzinfo, Link */
   .rws-kopf {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 8px 16px;
-    margin-bottom: 20px;
+    gap: 8px 18px;
+    margin-bottom: 24px;
   }
 
+  /* Marke der Simulation: dunkles Schild, die Farbe nur als schmale Kante */
   .rws-marke {
-    padding: 7px 14px 6px;
-    border-radius: 4px;
+    --rws-farbe: var(--rws-orange);
+
+    padding: 8px 14px 7px 15px;
+    border: 1px solid #3a4048;
+    border-radius: 6px;
     font-family: var(--font-heading--family);
     font-style: var(--font-heading--style);
     font-weight: 800;
-    font-size: 1.75rem;
+    font-size: 1.625rem;
     line-height: 1;
-    color: #121416;
-  }
-
-  .rws-marke--orange {
-    background: var(--rws-orange);
+    color: #f4f2ee;
+    background: linear-gradient(#262a30, #1a1d21);
+    box-shadow: inset 3px 0 0 var(--rws-farbe);
   }
 
   .rws-marke--tuerkis {
-    background: #12b5bf;
+    --rws-farbe: #12b5bf;
   }
 
   .rws-kopf__text {
@@ -99,150 +59,18 @@
     margin-left: auto;
     color: inherit;
     text-decoration: underline;
-    text-underline-offset: 4px;
+    text-decoration-color: #5a626c;
+    text-underline-offset: 5px;
+  }
+
+  .rws-kopf__link:hover {
+    text-decoration-color: currentColor;
   }
 
   .rws-packs__reihe {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 16px;
-  }
-
-  .rws-pack {
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    border-radius: 8px;
-    border-top: 4px solid var(--rws-orange);
-    color: inherit;
-    text-decoration: none;
-    background: var(--rws-flaeche);
-    transition: box-shadow 200ms;
-  }
-
-  .rws-pack__bild {
-    display: block;
-    overflow: hidden;
-    aspect-ratio: 16 / 8;
-    background: var(--rws-linie);
-  }
-
-  .rws-pack__bild img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 50% 45%;
-  }
-
-  .rws-pack__text {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    gap: 6px;
-    padding: 16px 18px 18px;
-  }
-
-  .rws-pack__titel {
-    margin: 0;
-    font-size: 1.625rem;
-    line-height: 1;
-  }
-
-  .rws-pack__zahl {
-    font-size: 1.0625rem;
-    color: #ff8243;
-  }
-
-  .rws-pack__info {
-    font-size: 0.9375rem;
-    line-height: 1.45;
-    text-wrap: pretty;
-  }
-
-  .rws-pack__fuss {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-top: auto;
-    padding-top: 12px;
-  }
-
-  .rws-pack__preis {
-    font-family: var(--font-heading--family);
-    font-style: var(--font-heading--style);
-    font-weight: var(--font-heading--weight);
-    font-size: 1.75rem;
-    line-height: 1;
-    white-space: nowrap;
-  }
-
-  .rws-pack__preis small {
-    font-size: 1.125rem;
-  }
-
-  .rws-pack__knopf {
-    padding: 9px 14px;
-    border-radius: 6px;
-    font-size: 0.9375rem;
-    color: #121416;
-    background: var(--rws-orange);
-  }
-
-  .rws-weitere {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: 0 24px;
-    margin: 20px 0 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .rws-weitere a {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 2px 10px;
-    padding-block: 10px;
-    border-top: 1px solid var(--rws-linie);
-    color: inherit;
-    font-size: 0.9375rem;
-    line-height: 1.35;
-    text-decoration: none;
-  }
-
-  .rws-weitere span {
-    grid-column: 1;
-    grid-row: 2;
-    color: var(--rws-grau);
-  }
-
-  .rws-pack:focus-visible,
-  .rws-weitere a:focus-visible,
-  .rws-kopf__link:focus-visible {
-    outline: 3px solid var(--rws-orange);
-    outline-offset: 3px;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .rws-pack__bild img {
-      transition: scale 600ms cubic-bezier(0.16, 1, 0.3, 1);
-    }
-  }
-
-  @media (any-pointer: fine) {
-    .rws-pack:hover {
-      box-shadow: 0 0 0 2px var(--rws-orange);
-    }
-
-    .rws-pack:hover .rws-pack__bild img {
-      scale: 1.05;
-    }
-
-    .rws-weitere a:hover strong {
-      text-decoration: underline;
-    }
+    gap: 18px;
   }
 
   @media screen and (max-width: 1099px) {
@@ -253,7 +81,11 @@
 
   @media screen and (max-width: 749px) {
     .rws-packs {
-      padding-block: 28px 24px;
+      padding-block: 30px;
+    }
+
+    .rws-kopf {
+      margin-bottom: 18px;
     }
 
     .rws-kopf__text {
@@ -267,32 +99,7 @@
 
     .rws-packs__reihe {
       grid-template-columns: 1fr;
-      gap: 10px;
-    }
-
-    .rws-pack {
-      flex-direction: row;
-      border-top: 0;
-      border-left: 4px solid var(--rws-orange);
-    }
-
-    .rws-pack__bild {
-      flex: none;
-      width: 104px;
-      aspect-ratio: auto;
-    }
-
-    .rws-pack__text {
-      padding: 12px 14px;
-      gap: 4px;
-    }
-
-    .rws-pack__titel {
-      font-size: 1.375rem;
-    }
-
-    .rws-pack__preis {
-      font-size: 1.5rem;
+      gap: 12px;
     }
   }
 {% endstylesheet %}
@@ -315,19 +122,12 @@
         { "type": "product", "id": "product", "label": "Produkt (liefert den Preis)" },
         { "type": "checkbox", "id": "from", "label": "\"ab\" vor dem Preis", "default": false },
         { "type": "image_picker", "id": "image", "label": "Bild (leer = Produktbild)" },
+        { "type": "text", "id": "chip", "label": "Kleines Feld im Bild" },
         { "type": "text", "id": "title", "label": "Name", "default": "Pack" },
         { "type": "text", "id": "setups", "label": "Anzahl Setups" },
         { "type": "textarea", "id": "info", "label": "Kurzinfo" },
         { "type": "text", "id": "button", "label": "Knopf", "default": "Ansehen" },
         { "type": "url", "id": "link", "label": "Link (leer = Produktseite)" }
-      ]
-    },
-    {
-      "type": "weiteres",
-      "name": "Weiteres Bundle",
-      "settings": [
-        { "type": "product", "id": "product", "label": "Produkt" },
-        { "type": "text", "id": "info", "label": "Kurzinfo" }
       ]
     }
   ],

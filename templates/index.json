@@ -16,10 +16,12 @@
         "image": "shopify://shop_images/start-hero-bmw-m4.jpg",
         "heading": "Setups, mit denen du schneller wirst",
         "text": "Für ACC und LMU, auf PC und Konsole. Jedes Pack mit einer kleinen Übersicht, welches Setup wofür ist.",
-        "button_1": "ACC Setups",
+        "button_1": "ACC",
         "link_1": "shopify://collections/acc-gt3",
-        "button_2": "LMU Setups",
-        "link_2": "shopify://collections/lmu-gt3"
+        "button_2": "LMU",
+        "link_2": "shopify://collections/lmu-gt3",
+        "sub_1": "Assetto Corsa Competizione",
+        "sub_2": "Le Mans Ultimate"
       }
     },
     "leiste": {
@@ -121,53 +123,13 @@
             "info": "Alle GT3-, GT2- und GT4-Autos als Ultimate Pack.",
             "button": "Ansehen"
           }
-        },
-        "w1": {
-          "type": "weiteres",
-          "settings": {
-            "product": "acc-gt4-bundle",
-            "info": "648 Setups, 4 Autos"
-          }
-        },
-        "w2": {
-          "type": "weiteres",
-          "settings": {
-            "product": "acc-jdm-bundle",
-            "info": "459 Setups, 3 Autos"
-          }
-        },
-        "w3": {
-          "type": "weiteres",
-          "settings": {
-            "product": "acc-gt2-bundle",
-            "info": "381 Setups, 3 Autos"
-          }
-        },
-        "w4": {
-          "type": "weiteres",
-          "settings": {
-            "product": "acc-nos-bundle",
-            "info": "194 Setups, nur Nordschleife"
-          }
-        },
-        "w5": {
-          "type": "weiteres",
-          "settings": {
-            "product": "acc-beginner-gt3-bundle",
-            "info": "975 Setups, 13 Autos"
-          }
         }
       },
       "block_order": [
         "beg",
         "ult",
         "gt3",
-        "elite",
-        "w1",
-        "w2",
-        "w3",
-        "w4",
-        "w5"
+        "elite"
       ]
     },
     "lmu": {
@@ -176,11 +138,53 @@
       "settings": {
         "badge": "LMU",
         "heading": "Le Mans Ultimate",
-        "status": "In Arbeit",
-        "text": "10 LMGT3-Autos, gerade in Arbeit und noch nicht kaufbar:",
-        "collection": "lmu-gt3",
-        "image": "shopify://shop_images/2399420_20260304102132_1.png"
-      }
+        "text": "Zum Start mit drei Autos",
+        "link_text": "Alle LMU Setups",
+        "link": "shopify://collections/lmu-gt3",
+        "next_title": "Danach dran",
+        "next_text": "Diese Autos sind in Arbeit.",
+        "collection": "lmu-gt3"
+      },
+      "blocks": {
+        "m4": {
+          "type": "pack",
+          "settings": {
+            "product": "lmu-bmw-m4-lmgt3",
+            "chip": "Zum Start",
+            "title": "BMW M4 LMGT3",
+            "setups": "16 Strecken",
+            "info": "Safe und Esports, jeweils für Quali und Rennen. Auf 5 Strecken auch für Regen.",
+            "button": "Zum Pack"
+          }
+        },
+        "mcl": {
+          "type": "pack",
+          "settings": {
+            "product": "lmu-mclaren-720s-lmgt3",
+            "chip": "Zum Start",
+            "title": "McLaren 720S LMGT3",
+            "setups": "16 Strecken",
+            "info": "Safe und Esports, jeweils für Quali und Rennen.",
+            "button": "Zum Pack"
+          }
+        },
+        "lex": {
+          "type": "pack",
+          "settings": {
+            "product": "lmu-lexus-rc-f-lmgt3",
+            "chip": "Zum Start",
+            "title": "Lexus RC F LMGT3",
+            "setups": "15 Strecken",
+            "info": "Safe und Esports, jeweils für Quali und Rennen.",
+            "button": "Zum Pack"
+          }
+        }
+      },
+      "block_order": [
+        "m4",
+        "mcl",
+        "lex"
+      ]
     },
     "howto": {
       "type": "rws-schritte",
@@ -221,33 +225,46 @@
       ]
     },
     "arten": {
-      "type": "rws-schritte",
+      "type": "rws-arten",
       "name": "Start: Setup-Arten",
       "settings": {
         "heading": "Welches Setup passt zu dir?",
-        "numbers": false,
-        "dark": false
+        "label_level": "Anspruch",
+        "label_for": "Passt, wenn",
+        "label_in": "Enthalten in"
       },
       "blocks": {
         "a1": {
-          "type": "schritt",
+          "type": "art",
           "settings": {
             "title": "Beginner",
-            "text": "Auf Stabilität gebaut. Für den Einstieg oder ein neues Auto."
+            "text": "Auf Stabilität gebaut. Das Auto bleibt ruhig auf der Bremse und verzeiht kleine Fehler.",
+            "level": 1,
+            "level_text": "niedrig",
+            "for": "du neu in ACC bist oder ein neues Auto lernst",
+            "in": "Beginner Packs"
           }
         },
         "a2": {
-          "type": "schritt",
+          "type": "art",
           "settings": {
             "title": "Safe",
-            "text": "Schnell und gutmütig. Damit fängst du im Ultimate Pack am besten an."
+            "text": "Schnell und gutmütig. Damit fängst du im Ultimate Pack am besten an.",
+            "level": 2,
+            "level_text": "mittel",
+            "for": "du schnell sein willst, das Auto aber erst kennenlernst",
+            "in": "Ultimate Packs, GT3 und Elite Bundle"
           }
         },
         "a3": {
-          "type": "schritt",
+          "type": "art",
           "settings": {
             "title": "Esports",
-            "text": "Holt am meisten heraus, verlangt aber mehr vom Fahrer."
+            "text": "Holt am meisten heraus und verlangt dafür mehr vom Fahrer.",
+            "level": 3,
+            "level_text": "hoch",
+            "for": "du deinem Auto schon vertraust",
+            "in": "Ultimate Packs, GT3 und Elite Bundle"
           }
         }
       },
@@ -262,8 +279,8 @@
     "hero",
     "leiste",
     "acc",
-    "arten",
     "lmu",
+    "arten",
     "howto"
   ]
 }

@@ -23,11 +23,14 @@
     gap: 8px;
     width: 100%;
     margin: 0;
-    padding: 5px 10px;
+    padding: 6px 10px 6px 13px;
     border-radius: 4px;
     font-size: 0.8125rem;
     line-height: 1.2;
-    color: #121416;
+    color: #e2dfd9;
+    border: 1px solid #2f353c;
+    background: #1b1e22;
+    box-shadow: inset 3px 0 0 var(--rws-farbe);
   }
 
   .rws-sim-balken strong {
@@ -45,10 +48,10 @@
   }
 
   .rws-sim-balken--acc {
-    background: #e8590c;
+    --rws-farbe: #e8590c;
   }
 
   .rws-sim-balken--lmu {
-    background: #12b5bf;
+    --rws-farbe: #12b5bf;
   }
 {% endstylesheet %}

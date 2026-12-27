@@ -1,133 +1,121 @@
 {%- comment -%}
-  RennWelten Setups: Bereich für eine Simulation in Arbeit (27.12.2026).
-  Türkis, damit er sich klar vom orangen ACC-Bereich abhebt.
-  Die Autos kommen automatisch aus der gewählten Kollektion.
+  RennWelten Setups: LMU-Bereich (27.12.2026).
+  Karten für die Startautos, daneben eine Liste der Autos, die danach kommen.
+  Die Liste füllt sich aus der Kollektion. Autos mit eigener Karte werden übersprungen.
 {%- endcomment -%}
+{%- assign mit_karte = section.blocks | map: 'settings' | map: 'product' | map: 'handle' -%}
 <div class="rws-lmu">
-  <div class="rws-breite rws-lmu__innen">
-    <div class="rws-lmu__text">
-      <div class="rws-kopf">
-        <span class="rws-marke rws-marke--tuerkis">{{ section.settings.badge }}</span>
-        <h2 class="rws-h2">{{ section.settings.heading }}</h2>
-        <span class="rws-lmu__stand">{{ section.settings.status }}</span>
-      </div>
-      <p class="rws-lmu__zeile">{{ section.settings.text }}</p>
-      <ul class="rws-lmu__autos">
-        {%- for product in section.settings.collection.products limit: 12 -%}
-          <li><a href="{{ product.url }}">{{ product.title | split: ' · ' | first }}</a></li>
-        {%- endfor -%}
-      </ul>
-    </div>
-    <div class="rws-lmu__bild">
-      {%- if section.settings.image != blank -%}
-        {{ section.settings.image | image_url: width: 1200 | image_tag: widths: '400, 700, 1000, 1200', sizes: '(max-width: 749px) 100vw, 40vw', loading: 'lazy' }}
+  <div class="rws-breite rws-packs">
+    <div class="rws-kopf">
+      <span class="rws-marke rws-marke--tuerkis">{{ section.settings.badge }}</span>
+      <h2 class="rws-h2">{{ section.settings.heading }}</h2>
+      <p class="rws-kopf__text">{{ section.settings.text }}</p>
+      {%- if section.settings.link_text != blank -%}
+        <a class="rws-kopf__link" href="{{ section.settings.link }}">{{ section.settings.link_text }}</a>
       {%- endif -%}
+    </div>
+    <div class="rws-packs__reihe">
+      {%- for block in section.blocks -%}
+        {%- render 'rws-pack-karte', block: block, farbe: 'lmu' -%}
+      {%- endfor -%}
+      <div class="rws-danach rws-auftritt">
+        <h3 class="rws-danach__titel">{{ section.settings.next_title }}</h3>
+        <p class="rws-danach__text">{{ section.settings.next_text }}</p>
+        <ul class="rws-danach__liste">
+          {%- for product in section.settings.collection.products limit: 20 -%}
+            {%- unless mit_karte contains product.handle -%}
+              <li><a href="{{ product.url }}">{{ product.title | split: ' · ' | first }}</a></li>
+            {%- endunless -%}
+          {%- endfor -%}
+        </ul>
+      </div>
     </div>
   </div>
 </div>
 
 {% stylesheet %}
   .rws-lmu {
-    border-top: 4px solid #12b5bf;
-    background: #0b2427;
+    border-block: 1px solid #262b31;
+    background: #171b1e;
   }
 
-  .rws-lmu__innen {
-    display: grid;
-    grid-template-columns: 1.5fr 1fr;
-    align-items: center;
-    gap: 40px;
-    padding-block: 32px;
+  .rws-danach {
+    display: flex;
+    flex-direction: column;
+    padding: 22px 20px;
+    border: 1px dashed #3a4048;
+    border-radius: 10px;
   }
 
-  .rws-lmu .rws-kopf {
-    margin-bottom: 12px;
+  .rws-danach__titel {
+    margin: 0 0 6px;
+    font-size: 1.75rem;
+    line-height: 1;
   }
 
-  .rws-lmu__stand {
-    padding: 5px 10px;
-    border: 1px solid #12b5bf;
-    border-radius: 4px;
-    font-size: 0.875rem;
-    line-height: 1.2;
-    color: #5fd9e0;
-  }
-
-  .rws-lmu__zeile {
-    margin: 0 0 14px;
+  .rws-danach__text {
+    margin: 0 0 12px;
+    font-size: 0.9375rem;
     line-height: 1.5;
+    color: #b9b5ae;
   }
 
-  .rws-lmu__autos {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-    gap: 0 24px;
+  .rws-danach__liste {
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  .rws-lmu__autos a {
+  .rws-danach__liste a {
     display: block;
-    padding-block: 7px;
-    color: inherit;
+    padding-block: 8px;
+    border-top: 1px solid #2b3037;
     font-size: 0.9375rem;
+    line-height: 1.35;
+    color: inherit;
     text-decoration: none;
   }
 
-  .rws-lmu__autos a:hover {
-    color: #5fd9e0;
+  .rws-danach__liste a:hover {
     text-decoration: underline;
     text-underline-offset: 4px;
   }
 
-  .rws-lmu__autos a:focus-visible {
-    outline: 3px solid #12b5bf;
+  .rws-danach__liste a:focus-visible {
+    outline: 2px solid #ece9e4;
     outline-offset: 2px;
-  }
-
-  .rws-lmu__bild img {
-    display: block;
-    width: 100%;
-    height: auto;
-    max-height: 280px;
-    border-radius: 8px;
-    object-fit: cover;
-  }
-
-  @media screen and (max-width: 749px) {
-    .rws-lmu__innen {
-      grid-template-columns: 1fr;
-      gap: 16px;
-      padding-block: 24px;
-    }
-
-    .rws-lmu__autos {
-      grid-template-columns: 1fr 1fr;
-      gap: 0 16px;
-    }
-
-    .rws-lmu__bild {
-      order: -1;
-    }
-
-    .rws-lmu__bild img {
-      height: 150px;
-    }
   }
 {% endstylesheet %}
 
 {% schema %}
 {
-  "name": "RWS Sim in Arbeit",
+  "name": "RWS LMU",
   "settings": [
     { "type": "text", "id": "badge", "label": "Marke (kurz)", "default": "LMU" },
     { "type": "text", "id": "heading", "label": "Überschrift", "default": "Le Mans Ultimate" },
-    { "type": "text", "id": "status", "label": "Stand", "default": "In Arbeit" },
-    { "type": "text", "id": "text", "label": "Text" },
-    { "type": "collection", "id": "collection", "label": "Kollektion mit den Autos" },
-    { "type": "image_picker", "id": "image", "label": "Bild" }
+    { "type": "text", "id": "text", "label": "Kurzinfo" },
+    { "type": "text", "id": "link_text", "label": "Link: Text" },
+    { "type": "url", "id": "link", "label": "Link: Ziel" },
+    { "type": "text", "id": "next_title", "label": "Liste: Titel", "default": "Danach dran" },
+    { "type": "text", "id": "next_text", "label": "Liste: Text" },
+    { "type": "collection", "id": "collection", "label": "Kollektion mit allen Autos" }
   ],
-  "presets": [{ "name": "RWS Sim in Arbeit" }]
+  "blocks": [
+    {
+      "type": "pack",
+      "name": "Pack-Karte",
+      "settings": [
+        { "type": "product", "id": "product", "label": "Produkt (liefert den Preis)" },
+        { "type": "image_picker", "id": "image", "label": "Bild (leer = Produktbild)" },
+        { "type": "text", "id": "chip", "label": "Kleines Feld im Bild" },
+        { "type": "text", "id": "title", "label": "Name", "default": "Auto" },
+        { "type": "text", "id": "setups", "label": "Zeile unter dem Namen" },
+        { "type": "textarea", "id": "info", "label": "Kurzinfo" },
+        { "type": "text", "id": "button", "label": "Knopf", "default": "Zum Pack" },
+        { "type": "url", "id": "link", "label": "Link (leer = Produktseite)" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "RWS LMU", "blocks": [{ "type": "pack" }] }]
 }
 {% endschema %}

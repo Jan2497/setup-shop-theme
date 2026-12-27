@@ -1,0 +1,236 @@
+{%- doc -%}
+  RennWelten Setups: eine Pack-Karte (27.12.2026). Genutzt im ACC- und im LMU-Bereich.
+  Preis und Ersatzbild kommen aus dem Produkt, alles andere aus dem Block.
+
+  @param {object} block - Der Block mit den Einstellungen
+  @param {string} [farbe] - "acc" (Orange) oder "lmu" (Türkis), nur für feine Linien
+
+  @example
+  {% render 'rws-pack-karte', block: block, farbe: 'acc' %}
+{%- enddoc -%}
+{%- assign product = block.settings.product -%}
+{%- assign ziel = block.settings.link | default: product.url -%}
+{%- assign bild = block.settings.image | default: product.featured_image -%}
+<a class="rws-pack rws-pack--{{ farbe }} rws-auftritt" href="{{ ziel }}" {{ block.shopify_attributes }}>
+  <span class="rws-pack__bild">
+    {%- if bild != blank -%}
+      {{ bild | image_url: width: 1000 | image_tag: widths: '300, 500, 750, 1000', sizes: '(max-width: 749px) 120px, 25vw', loading: 'lazy' }}
+    {%- endif -%}
+    {%- if block.settings.chip != blank -%}
+      <span class="rws-pack__chip">{{ block.settings.chip }}</span>
+    {%- endif -%}
+  </span>
+  <span class="rws-pack__text">
+    <h3 class="rws-pack__titel">{{ block.settings.title }}</h3>
+    <span class="rws-pack__zahl">{{ block.settings.setups }}</span>
+    <span class="rws-pack__info">{{ block.settings.info }}</span>
+    <span class="rws-pack__fuss">
+      <span class="rws-pack__preis">
+        {%- if block.settings.from -%}<small>ab</small>{%- endif %}
+        {{ product.price_max | money -}}
+      </span>
+      <span class="rws-pack__knopf">
+        {{ block.settings.button }}
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      </span>
+    </span>
+  </span>
+</a>
+
+{% stylesheet %}
+  .rws-pack {
+    --rws-farbe: var(--rws-orange);
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid #2b3037;
+    border-radius: 10px;
+    color: inherit;
+    text-decoration: none;
+    background: linear-gradient(#1d2126, #16191d);
+    transition: border-color 200ms, box-shadow 200ms;
+  }
+
+  .rws-pack--lmu {
+    --rws-farbe: #12b5bf;
+  }
+
+  .rws-pack__bild {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    background: #101214;
+  }
+
+  .rws-pack__bild img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 48%;
+  }
+
+  .rws-pack--lmu .rws-pack__bild img {
+    object-position: 50% 62%;
+  }
+
+  /* Bild läuft unten weich in die Karte aus */
+  .rws-pack__bild::after {
+    content: '';
+    position: absolute;
+    inset: 45% 0 0;
+    background: linear-gradient(to top, #1d2126 2%, transparent);
+  }
+
+  .rws-pack__chip {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 1;
+    padding: 4px 9px;
+    border: 1px solid rgb(255 255 255 / 0.2);
+    border-radius: 5px;
+    font-size: 0.8125rem;
+    line-height: 1.25;
+    color: #fff;
+    background: rgb(12 14 16 / 0.78);
+  }
+
+  .rws-pack__text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 6px;
+    padding: 6px 20px 20px;
+  }
+
+  .rws-pack__titel {
+    margin: 0;
+    font-size: 1.75rem;
+    line-height: 1;
+  }
+
+  .rws-pack__zahl {
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .rws-pack__info {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: #b9b5ae;
+    text-wrap: pretty;
+  }
+
+  .rws-pack__fuss {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 16px;
+  }
+
+  .rws-pack__preis {
+    font-family: var(--font-heading--family);
+    font-style: var(--font-heading--style);
+    font-weight: var(--font-heading--weight);
+    font-size: 1.75rem;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .rws-pack__preis small {
+    font-size: 1.125rem;
+  }
+
+  .rws-pack__knopf {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 14px;
+    border: 1px solid #4a515a;
+    border-radius: 7px;
+    font-size: 0.9375rem;
+    line-height: 1.3;
+    transition: color 200ms, background-color 200ms, border-color 200ms;
+  }
+
+  .rws-pack:focus-visible {
+    outline: 2px solid #ece9e4;
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .rws-pack__bild img {
+      transition: scale 600ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+  }
+
+  @media (any-pointer: fine) {
+    .rws-pack:hover {
+      border-color: #5a626c;
+      box-shadow: 0 18px 40px rgb(0 0 0 / 0.45), inset 0 -2px 0 var(--rws-farbe);
+    }
+
+    .rws-pack:hover .rws-pack__bild img {
+      scale: 1.05;
+    }
+
+    .rws-pack:hover .rws-pack__knopf {
+      border-color: #ece9e4;
+      color: #121416;
+      background: #ece9e4;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .rws-pack {
+      flex-direction: row;
+    }
+
+    .rws-pack__bild {
+      flex: none;
+      width: 112px;
+      aspect-ratio: auto;
+    }
+
+    .rws-pack__bild::after {
+      inset: 0 0 0 55%;
+      background: linear-gradient(to left, #1b1e23, transparent);
+    }
+
+    .rws-pack__chip {
+      top: 8px;
+      right: auto;
+      left: 8px;
+      font-size: 0.75rem;
+    }
+
+    .rws-pack__text {
+      padding: 14px 14px 14px 10px;
+      gap: 4px;
+    }
+
+    .rws-pack__titel {
+      font-size: 1.4375rem;
+    }
+
+    .rws-pack__preis {
+      font-size: 1.5rem;
+    }
+
+    .rws-pack__fuss {
+      padding-top: 10px;
+    }
+
+    .rws-pack__knopf {
+      padding: 7px 10px;
+      font-size: 0.875rem;
+    }
+  }
+{% endstylesheet %}
