@@ -79,14 +79,12 @@
         "beg": {
           "type": "pack",
           "settings": {
-            "product": "acc-bmw-m4-gt3-beginner",
+            "product": "acc-ultimate-rookie-bundle",
             "from": false,
-            "image": "shopify://shop_images/start-beginner-porsche.jpg",
-            "title": "Beginner Pack",
-            "setups": "51 bis 75 Setups",
-            "info": "Safe für ein Auto, fast immer auch für Regen.",
-            "button": "Auto wählen",
-            "link": "shopify://collections/acc-beginner"
+            "title": "Ultimate Rookie Bundle",
+            "setups": "1.527 Setups + Handbuch",
+            "info": "Safe-Setups für 21 Autos und das Handbuch mit 70 Seiten.",
+            "button": "Ansehen"
           }
         },
         "ult": {

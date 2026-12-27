@@ -12,6 +12,7 @@
   endif
   assign typen = m.setup_typen.value | join: ' · '
 -%}
+{%- if m.anzahl_autos.value == blank and setups == blank and m.anzahl_strecken.value == blank and m.spielversion.value == blank and typen == blank -%}{%- comment -%} Keine Daten am Produkt (z. B. Handbuch): Der ganze Bereich wird per CSS ausgeblendet. {%- endcomment -%}<style>.accordion:has(.setup-kacheln-leer), accordion-custom:has(.setup-kacheln-leer) { display: none !important; }</style><span class="setup-kacheln-leer" hidden></span>{%- else -%}
 <dl class="setup-kacheln" style="--rw-linie: {{ settings.color_palette.color3 }}; --rw-flaeche: {{ settings.color_palette.color1 }};" {{ block.shopify_attributes }}>
   {%- if m.anzahl_autos.value != blank -%}<div><dt>Autos</dt><dd>{{ m.anzahl_autos.value }}</dd></div>{%- endif -%}
   {%- if setups != blank -%}<div><dt>Setups</dt><dd>{{ setups }}</dd></div>{%- endif -%}
@@ -19,6 +20,7 @@
   {%- if m.spielversion.value != blank -%}<div><dt>Spielversion</dt><dd>{{ m.spielversion.value | escape }}</dd></div>{%- endif -%}
   {%- if typen != blank -%}<div class="setup-kacheln__breit"><dt>Setup-Typen</dt><dd>{{ typen | escape }}</dd></div>{%- endif -%}
 </dl>
+{%- endif -%}
 
 {% stylesheet %}
   .setup-kacheln { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; width: 100%; }
