@@ -15,7 +15,7 @@
       "settings": {
         "image": "shopify://shop_images/start-hero-bmw-m4.jpg",
         "heading": "Setups, mit denen du schneller wirst",
-        "text": "Für ACC und LMU, auf PC und Konsole. Jedes Pack mit einer kleinen Übersicht, welches Setup wofür ist.",
+        "text": "",
         "button_1": "ACC",
         "link_1": "shopify://collections/acc-gt3",
         "button_2": "LMU",
@@ -71,7 +71,7 @@
       "settings": {
         "badge": "ACC",
         "heading": "Assetto Corsa Competizione",
-        "text": "25 Strecken in jedem Pack, Nordschleife inklusive",
+        "text": "25 Strecken, inklusive Nordschleife",
         "link_text": "Alle ACC Setups",
         "link": "shopify://collections/acc-gt3"
       },
@@ -84,7 +84,7 @@
             "image": "shopify://shop_images/start-hero-bmw-m4.jpg",
             "title": "Beginner Pack",
             "setups": "51 bis 75 Setups",
-            "info": "Ein Auto. Nur die Safe-Setups, für Quali und Rennen, bei fast allen Autos auch für Regen.",
+            "info": "Safe für ein Auto, fast immer auch für Regen.",
             "button": "Auto wählen",
             "link": "shopify://collections/acc-beginner"
           }
@@ -97,7 +97,7 @@
             "image": "shopify://shop_images/start-acc-ferrari-296.jpg",
             "title": "Ultimate Pack",
             "setups": "102 bis 198 Setups",
-            "info": "Ein Auto. Safe und Esports, jeweils für Quali und Rennen, dazu in der Regel Regen-Setups.",
+            "info": "Safe und Esports für ein Auto, meist auch für Regen.",
             "button": "Auto wählen",
             "link": "shopify://collections/acc-gt3"
           }
@@ -138,11 +138,11 @@
       "settings": {
         "badge": "LMU",
         "heading": "Le Mans Ultimate",
-        "text": "Zum Start mit drei Autos",
+        "text": "Safe und Esports für drei Autos zum Start",
         "link_text": "Alle LMU Setups",
         "link": "shopify://collections/lmu-gt3",
-        "next_title": "Danach dran",
-        "next_text": "Diese Autos sind in Arbeit.",
+        "next_title": "In Arbeit",
+        "next_text": "",
         "collection": "lmu-gt3"
       },
       "blocks": {
@@ -150,10 +150,10 @@
           "type": "pack",
           "settings": {
             "product": "lmu-bmw-m4-lmgt3",
-            "chip": "Zum Start",
+            "chip": "",
             "title": "BMW M4 LMGT3",
-            "setups": "16 Strecken",
-            "info": "Safe und Esports, jeweils für Quali und Rennen. Auf 5 Strecken auch für Regen.",
+            "setups": "16 Strecken, 5 davon auch für Regen",
+            "info": "",
             "button": "Zum Pack"
           }
         },
@@ -161,10 +161,10 @@
           "type": "pack",
           "settings": {
             "product": "lmu-mclaren-720s-lmgt3",
-            "chip": "Zum Start",
+            "chip": "",
             "title": "McLaren 720S LMGT3",
             "setups": "16 Strecken",
-            "info": "Safe und Esports, jeweils für Quali und Rennen.",
+            "info": "",
             "button": "Zum Pack"
           }
         },
@@ -172,10 +172,10 @@
           "type": "pack",
           "settings": {
             "product": "lmu-lexus-rc-f-lmgt3",
-            "chip": "Zum Start",
+            "chip": "",
             "title": "Lexus RC F LMGT3",
             "setups": "15 Strecken",
-            "info": "Safe und Esports, jeweils für Quali und Rennen.",
+            "info": "",
             "button": "Zum Pack"
           }
         }
@@ -208,14 +208,14 @@
           "type": "schritt",
           "settings": {
             "title": "Sofort herunterladen",
-            "text": "Der Download liegt direkt nach dem Kauf in deinem Konto. Updates bekommst du 12 Monate dort."
+            "text": "Direkt nach dem Kauf in deinem Konto."
           }
         },
         "s3": {
           "type": "schritt",
           "settings": {
             "title": "Installieren",
-            "text": "Am PC Dateien in den Setup-Ordner kopieren, auf der Konsole Werte aus dem PDF übernehmen."
+            "text": "Am PC Dateien kopieren, auf der Konsole Werte aus dem PDF eintragen."
           }
         }
       },
@@ -268,11 +268,10 @@
       "name": "Start: Erklärvideo",
       "settings": {
         "heading": "Trailbraking erklärt",
-        "text": "Das Prinzip im Video, die fertigen Werte im Shop.",
+        "text": "So gewinnst du Zeit auf der Bremse.",
         "video": "https://www.youtube.com/watch?v=GfUOuUwbjtg",
-        "image": "shopify://shop_images/start-acc-ferrari-296.jpg",
-        "button": "Auf YouTube ansehen",
-        "note": "Klickst du auf das Bild, wird das Video von YouTube geladen."
+        "image": "shopify://shop_images/video-trailbraking.jpg",
+        "note": "Beim Abspielen wird das Video von YouTube geladen."
       }
     }
   },

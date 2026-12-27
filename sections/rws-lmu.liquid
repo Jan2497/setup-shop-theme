@@ -20,7 +20,7 @@
       {%- endfor -%}
       <div class="rws-danach rws-auftritt">
         <h3 class="rws-danach__titel">{{ section.settings.next_title }}</h3>
-        <p class="rws-danach__text">{{ section.settings.next_text }}</p>
+        {%- if section.settings.next_text != blank -%}<p class="rws-danach__text">{{ section.settings.next_text }}</p>{%- endif -%}
         <ul class="rws-danach__liste">
           {%- for product in section.settings.collection.products limit: 20 -%}
             {%- unless mit_karte contains product.handle -%}
@@ -48,7 +48,7 @@
   }
 
   .rws-danach__titel {
-    margin: 0 0 6px;
+    margin: 0 0 12px;
     font-size: 1.75rem;
     line-height: 1;
   }

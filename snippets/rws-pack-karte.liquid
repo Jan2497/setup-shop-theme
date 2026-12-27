@@ -23,7 +23,7 @@
   <span class="rws-pack__text">
     <h3 class="rws-pack__titel">{{ block.settings.title }}</h3>
     <span class="rws-pack__zahl">{{ block.settings.setups }}</span>
-    <span class="rws-pack__info">{{ block.settings.info }}</span>
+    {%- if block.settings.info != blank -%}<span class="rws-pack__info">{{ block.settings.info }}</span>{%- endif -%}
     <span class="rws-pack__fuss">
       <span class="rws-pack__preis">
         {%- if block.settings.from -%}<small>ab</small>{%- endif %}

@@ -1,125 +1,114 @@
 {%- comment -%}
-  RennWelten Setups: Erklärvideo (27.12.2026).
-  Zuerst ist nur ein eigenes Bild zu sehen. YouTube wird erst nach dem Klick geladen.
-  Daneben steht immer ein normaler Link, falls das Video im Shop nicht startet.
+  RennWelten Setups: Erklärvideo als eine Karte (27.12.2026).
+  Vorher ist nur das Vorschaubild zu sehen. YouTube wird erst nach dem Klick geladen,
+  dann wird das Video groß. Ohne JavaScript öffnet der Klick das Video bei YouTube.
 {%- endcomment -%}
 {%- assign video = section.settings.video -%}
-<div class="rws-video">
-  <div class="rws-breite rws-video__innen">
-    <div>
-      <h2 class="rws-h2">{{ section.settings.heading }}</h2>
-      <p class="rws-video__text">{{ section.settings.text }}</p>
-      <a class="rws-knopf" href="https://www.youtube.com/watch?v={{ video.id }}" target="_blank" rel="noopener">
-        {{ section.settings.button }}
-        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-      </a>
-      {%- if section.settings.note != blank -%}
-        <p class="rws-video__hinweis">{{ section.settings.note }}</p>
+<div class="rws-breite rws-video">
+  <a class="rws-video__karte" href="https://www.youtube.com/watch?v={{ video.id }}" data-video="{{ video.id }}">
+    <span class="rws-video__bild">
+      {%- if section.settings.image != blank -%}
+        {{ section.settings.image | image_url: width: 1280 | image_tag: widths: '400, 700, 1000, 1280', sizes: '(max-width: 749px) 100vw, 420px', loading: 'lazy', alt: '' }}
       {%- endif -%}
-    </div>
-    <div class="rws-video__feld">
-      <button class="rws-video__start" type="button" data-video="{{ video.id }}" aria-label="{{ section.settings.heading | escape }}">
-        {%- if section.settings.image != blank -%}
-          {{ section.settings.image | image_url: width: 1400 | image_tag: widths: '400, 700, 1000, 1400', sizes: '(max-width: 749px) 100vw, 50vw', loading: 'lazy', alt: '' }}
-        {%- endif -%}
-        <span class="rws-video__play"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
-      </button>
-    </div>
-  </div>
+      <span class="rws-video__play"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+    </span>
+    <span class="rws-video__text">
+      <h2 class="rws-h2">{{ section.settings.heading }}</h2>
+      <span>{{ section.settings.text }}</span>
+      <small>{{ section.settings.note }}</small>
+    </span>
+  </a>
 </div>
 
 <script>
-  // Klick auf das Bild: Bild durch das YouTube-Video ersetzen und abspielen
-  document.querySelectorAll('.rws-video__start').forEach(function (knopf) {
-    knopf.addEventListener('click', function () {
+  // Klick auf die Karte: Karte durch das große YouTube-Video ersetzen und abspielen
+  document.querySelectorAll('.rws-video__karte').forEach(function (karte) {
+    karte.addEventListener('click', function (ereignis) {
+      ereignis.preventDefault();
       const rahmen = document.createElement('iframe');
-      rahmen.src = 'https://www.youtube-nocookie.com/embed/' + knopf.dataset.video + '?autoplay=1&rel=0';
-      rahmen.title = knopf.getAttribute('aria-label');
+      rahmen.className = 'rws-video__spieler';
+      rahmen.src = 'https://www.youtube-nocookie.com/embed/' + karte.dataset.video + '?autoplay=1&rel=0';
+      rahmen.title = karte.querySelector('h2').textContent;
       rahmen.allow = 'autoplay; encrypted-media; fullscreen';
       rahmen.referrerPolicy = 'strict-origin-when-cross-origin';
-      knopf.replaceWith(rahmen);
+      karte.replaceWith(rahmen);
     });
   });
 </script>
 
 {% stylesheet %}
   .rws-video {
-    padding-block: 44px;
-    border-block: 1px solid #262b31;
-    background: #171b1e;
+    padding-block: 0 40px;
   }
 
-  .rws-video__innen {
+  .rws-video__karte {
     display: grid;
-    grid-template-columns: 1fr 1.15fr;
+    grid-template-columns: 420px 1fr;
     align-items: center;
-    gap: 48px;
-  }
-
-  .rws-video__text {
-    max-width: 30rem;
-    margin: 14px 0 22px;
-    font-size: 1.0625rem;
-    line-height: 1.55;
-    text-wrap: balance;
-  }
-
-  .rws-video__hinweis {
-    max-width: 26rem;
-    margin: 18px 0 0;
-    font-size: 0.8125rem;
-    line-height: 1.5;
-    color: var(--rws-grau);
-  }
-
-  .rws-video__feld {
     overflow: hidden;
-    aspect-ratio: 16 / 9;
     border: 1px solid #2b3037;
     border-radius: 10px;
+    color: inherit;
+    text-decoration: none;
+    background: linear-gradient(#1d2126, #16191d);
+    transition: border-color 200ms;
+  }
+
+  .rws-video__bild {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 9;
     background: #0c0e10;
   }
 
-  .rws-video__feld iframe,
-  .rws-video__start {
-    display: block;
-    width: 100%;
-    height: 100%;
-    border: 0;
-  }
-
-  .rws-video__start {
-    position: relative;
-    padding: 0;
-    color: #121416;
-    background: none;
-    cursor: pointer;
-  }
-
-  .rws-video__start img {
+  .rws-video__bild img {
     display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    filter: brightness(0.78);
   }
 
   .rws-video__play {
     position: absolute;
     inset: 0;
     display: grid;
-    width: 72px;
-    height: 72px;
+    width: 60px;
+    height: 60px;
     margin: auto;
     place-items: center;
     border-radius: 50%;
+    color: #121416;
     background: #f4f2ee;
-    box-shadow: 0 10px 30px rgb(0 0 0 / 0.45);
+    box-shadow: 0 8px 26px rgb(0 0 0 / 0.5);
   }
 
-  .rws-video__start:focus-visible {
-    outline: 3px solid #ece9e4;
-    outline-offset: -6px;
+  .rws-video__text {
+    display: grid;
+    gap: 12px;
+    padding: 24px 40px;
+    line-height: 1.55;
+  }
+
+  .rws-video__text small {
+    font-size: 0.8125rem;
+    color: var(--rws-grau);
+  }
+
+  .rws-video__spieler {
+    display: block;
+    width: 100%;
+    max-width: 1100px;
+    height: auto;
+    margin-inline: auto;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    border-radius: 10px;
+    background: #0c0e10;
+  }
+
+  .rws-video__karte:focus-visible {
+    outline: 2px solid #ece9e4;
+    outline-offset: 3px;
   }
 
   /* Schlichter Knopf mit Rahmen, für mehrere Bereiche */
@@ -142,31 +131,29 @@
   }
 
   @media (any-pointer: fine) {
+    .rws-video__karte:hover {
+      border-color: #5a626c;
+    }
+
     .rws-knopf:hover {
       border-color: #ece9e4;
       color: #121416;
       background: #ece9e4;
     }
-
-    .rws-video__start:hover img {
-      filter: none;
-    }
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .rws-video__start img {
-      transition: filter 300ms;
-    }
   }
 
   @media screen and (max-width: 749px) {
     .rws-video {
-      padding-block: 30px;
+      padding-block: 0 26px;
     }
 
-    .rws-video__innen {
+    .rws-video__karte {
       grid-template-columns: 1fr;
-      gap: 20px;
+    }
+
+    .rws-video__text {
+      gap: 8px;
+      padding: 18px;
     }
   }
 {% endstylesheet %}
@@ -176,11 +163,10 @@
   "name": "RWS Video",
   "settings": [
     { "type": "text", "id": "heading", "label": "Überschrift", "default": "Video" },
-    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "text", "id": "text", "label": "Text" },
     { "type": "video_url", "id": "video", "label": "YouTube-Link", "accept": ["youtube"] },
     { "type": "image_picker", "id": "image", "label": "Vorschaubild" },
-    { "type": "text", "id": "button", "label": "Knopf", "default": "Auf YouTube ansehen" },
-    { "type": "text", "id": "note", "label": "Hinweis" }
+    { "type": "text", "id": "note", "label": "Kleiner Hinweis" }
   ],
   "presets": [{ "name": "RWS Video" }]
 }
