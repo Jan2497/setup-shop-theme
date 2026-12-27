@@ -1,0 +1,54 @@
+{%- doc -%}
+  RennWelten Setups: farbiger Balken unter dem Produktbild, zeigt die Simulation (27.12.2026).
+  ACC = Orange, LMU = Türkis. Der Wert kommt aus dem Produktfeld "setup.sim".
+  Nur Schrift, keine Spiele-Logos: Die Logos gehören den Studios.
+
+  @param {object} product - Das Produkt der Karte
+
+  @example
+  {% render 'rws-sim-balken', product: product %}
+{%- enddoc -%}
+{%- assign sim = product.metafields.setup.sim.value -%}
+{%- case sim -%}
+  {%- when 'ACC' -%}
+    <p class="rws-sim-balken rws-sim-balken--acc"><strong>ACC</strong> <span>Assetto Corsa Competizione</span></p>
+  {%- when 'LMU' -%}
+    <p class="rws-sim-balken rws-sim-balken--lmu"><strong>LMU</strong> <span>Le Mans Ultimate</span></p>
+{%- endcase -%}
+
+{% stylesheet %}
+  .rws-sim-balken {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    margin: 0;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 0.8125rem;
+    line-height: 1.2;
+    color: #121416;
+  }
+
+  .rws-sim-balken strong {
+    font-family: var(--font-heading--family);
+    font-style: var(--font-heading--style);
+    font-weight: 800;
+    font-size: 1.125rem;
+    line-height: 1;
+  }
+
+  .rws-sim-balken span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .rws-sim-balken--acc {
+    background: #e8590c;
+  }
+
+  .rws-sim-balken--lmu {
+    background: #12b5bf;
+  }
+{% endstylesheet %}
