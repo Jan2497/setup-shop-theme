@@ -1,0 +1,16 @@
+{%- doc -%}
+  RennWelten Setups: kleines Aufklappfeld unter einem Menüpunkt (27.12.2026).
+  Ersetzt die große schwarze Fläche des Themes. Öffnet mit der Maus oder der Tab-Taste.
+
+  @param {object} link - Der Menüpunkt mit Unterpunkten
+
+  @example
+  {% render 'rws-menue-feld', link: link %}
+{%- enddoc -%}
+<div class="rws-menue-feld">
+  <ul>
+    {%- for unterpunkt in link.links -%}
+      <li><a href="{{ unterpunkt.url }}"{% if unterpunkt.current %} aria-current="page"{% endif %}>{{ unterpunkt.title }}</a></li>
+    {%- endfor -%}
+  </ul>
+</div>
