@@ -1,0 +1,167 @@
+{%- comment -%} RennWelten Setups: große Bildkacheln zur Auswahl der Simulation {%- endcomment -%}
+<div class="rws-breite rws-sims">
+  <div class="rws-sims__reihe">
+    {%- for block in section.blocks -%}
+      <a class="rws-sim rws-auftritt" href="{{ block.settings.link }}" {{ block.shopify_attributes }}>
+        {%- if block.settings.image != blank -%}
+          <span class="rws-sim__bild" style="--rws-lage: {{ block.settings.position }}%">
+            {{ block.settings.image | image_url: width: 2000 | image_tag: widths: '600, 900, 1300, 1700, 2000', sizes: '(max-width: 749px) 100vw, 60vw', loading: 'lazy' }}
+          </span>
+        {%- endif -%}
+        <span class="rws-sim__text">
+          <h2 class="rws-sim__titel">{{ block.settings.title }}</h2>
+          <span class="rws-sim__zeile">{{ block.settings.text }}</span>
+        </span>
+        <svg class="rws-sim__pfeil" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      </a>
+    {%- endfor -%}
+  </div>
+  {%- if section.settings.note != blank -%}
+    <p class="rws-sims__hinweis">{{ section.settings.note }}</p>
+  {%- endif -%}
+</div>
+
+{% stylesheet %}
+  .rws-sims {
+    padding-block: 24px 56px;
+  }
+
+  .rws-sims__reihe {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 20px;
+  }
+
+  .rws-sim {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    overflow: hidden;
+    min-height: clamp(320px, 34vw, 560px);
+    padding: 28px;
+    border-radius: 8px;
+    color: #fff;
+    text-decoration: none;
+    background: var(--rws-flaeche);
+  }
+
+  .rws-sim__bild,
+  .rws-sim__bild::after {
+    position: absolute;
+    inset: 0;
+  }
+
+  .rws-sim__bild::after {
+    content: '';
+    background: linear-gradient(to top, rgb(12 14 16 / 0.94) 0%, rgb(12 14 16 / 0.6) 26%, transparent 58%);
+  }
+
+  .rws-sim__bild img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--rws-lage) 50%;
+  }
+
+  .rws-sim__text {
+    position: relative;
+    display: grid;
+    gap: 8px;
+  }
+
+  .rws-sim__titel {
+    margin: 0;
+    color: inherit;
+    font-size: clamp(3rem, 6vw, 6rem);
+    line-height: 0.85;
+  }
+
+  .rws-sim__zeile {
+    font-size: 1.0625rem;
+    line-height: 1.4;
+  }
+
+  .rws-sim__pfeil {
+    position: relative;
+    flex: none;
+    box-sizing: content-box;
+    padding: 12px;
+    border-radius: 6px;
+    color: #fff;
+    background: rgb(18 20 22 / 0.7);
+  }
+
+  .rws-sim:focus-visible {
+    outline: 3px solid var(--rws-orange);
+    outline-offset: 3px;
+  }
+
+  .rws-sims__hinweis {
+    margin: 20px 0 0;
+    color: var(--rws-grau);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .rws-sim__bild img {
+      transition: scale 700ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .rws-sim__pfeil {
+      transition: background-color 200ms, translate 300ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+  }
+
+  @media (any-pointer: fine) {
+    .rws-sim:hover .rws-sim__bild img {
+      scale: 1.07;
+    }
+
+    .rws-sim:hover .rws-sim__pfeil {
+      background: var(--rws-orange-dunkel);
+      translate: 4px 0;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .rws-sims {
+      padding-block: 8px 32px;
+    }
+
+    .rws-sims__reihe {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .rws-sim {
+      min-height: 250px;
+      padding: 20px;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "RWS Sim-Auswahl",
+  "settings": [
+    { "type": "inline_richtext", "id": "note", "label": "Hinweis unter den Kacheln" }
+  ],
+  "blocks": [
+    {
+      "type": "sim",
+      "name": "Sim-Kachel",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Bild" },
+        { "type": "range", "id": "position", "label": "Bildausschnitt (links bis rechts)", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 50 },
+        { "type": "text", "id": "title", "label": "Titel", "default": "ACC" },
+        { "type": "text", "id": "text", "label": "Zeile darunter" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [{ "name": "RWS Sim-Auswahl", "blocks": [{ "type": "sim" }, { "type": "sim" }] }]
+}
+{% endschema %}

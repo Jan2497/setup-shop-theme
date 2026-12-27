@@ -12,6 +12,17 @@
   @example
   {% render 'rws-effekte' %}
 {%- enddoc -%}
+{% style %}
+  :root {
+    --rws-dunkel: {{ settings.color_palette.background }};
+    --rws-flaeche: {{ settings.color_palette.color1 }};
+    --rws-linie: {{ settings.color_palette.color3 }};
+    --rws-orange: {{ settings.color_palette.color4 }};
+    --rws-orange-dunkel: var(--color-primary-button-background);
+    --rws-grau: {{ settings.color_palette.color5 }};
+  }
+{% endstyle %}
+
 
 {% if settings.rws_effekte %}
   {% style %}
@@ -103,7 +114,7 @@
 
         // Diese Elemente bekommen den Effekt. Der erste Abschnitt jeder Seite bleibt ausgenommen.
         const abschnitt = 'main .shopify-section:not(:first-child) ';
-        const auswahl = ['.product-card', '.group-block:has(> .group-block__link)', '.text-block']
+        const auswahl = ['.product-card', '.group-block:has(> .group-block__link)', '.text-block', '.rws-auftritt']
           .map(function (teil) { return abschnitt + teil; })
           .join(',');
 
@@ -120,7 +131,7 @@
             const element = eintrag.target;
             beobachter.unobserve(element);
             // Elemente nebeneinander kommen kurz nacheinander (höchstens 5 Stufen)
-            const pause = Math.min(nummer, 5) * 60;
+            const pause = Math.min(nummer, 5) * Number(element.dataset.rwsPause ? element.dataset.rwsPause : 60);
             nummer = nummer + 1;
             element.animate(
               [{ opacity: 0, translate: '0 20px' }, { opacity: 1, translate: '0 0' }],

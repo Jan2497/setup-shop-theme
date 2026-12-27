@@ -1,0 +1,116 @@
+{%- comment -%} RennWelten Setups: Ablauf in Schritten mit großen Nummern {%- endcomment -%}
+<div class="rws-schritte">
+  <div class="rws-breite">
+    <h2 class="rws-h2 rws-auftritt">{{ section.settings.heading }}</h2>
+    <ol class="rws-schritte__liste">
+      {%- for block in section.blocks -%}
+        <li class="rws-schritt rws-auftritt" data-rws-pause="220" {{ block.shopify_attributes }}>
+          <span class="rws-schritt__nummer" aria-hidden="true">{{ forloop.index }}</span>
+          <h3 class="rws-schritt__titel">{{ block.settings.title }}</h3>
+          <p class="rws-schritt__zeile">{{ block.settings.text }}</p>
+        </li>
+      {%- endfor -%}
+    </ol>
+    {%- if section.settings.button != blank -%}
+      <a class="button-secondary rws-schritte__knopf" href="{{ section.settings.link }}">{{ section.settings.button }}</a>
+    {%- endif -%}
+  </div>
+</div>
+
+{% stylesheet %}
+  .rws-schritte {
+    padding-block: 80px;
+    background: var(--rws-flaeche);
+  }
+
+  .rws-schritte__liste {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    margin: 40px 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .rws-schritt {
+    padding-top: 24px;
+    border-top: 2px solid var(--rws-orange);
+  }
+
+  .rws-schritt__nummer {
+    display: block;
+    margin-bottom: 20px;
+    font-family: var(--font-heading--family);
+    font-style: var(--font-heading--style);
+    font-weight: 800;
+    font-size: clamp(6rem, 11vw, 11rem);
+    line-height: 0.8;
+    color: var(--rws-orange);
+  }
+
+  .rws-schritt__titel {
+    margin: 0 0 10px;
+    font-size: clamp(1.75rem, 2.4vw, 2.25rem);
+    line-height: 1;
+  }
+
+  .rws-schritt__zeile {
+    max-width: 26rem;
+    margin: 0;
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+
+  .rws-schritte__knopf {
+    display: inline-flex;
+    padding: 14px 24px;
+  }
+
+  @media screen and (max-width: 749px) {
+    .rws-schritte {
+      padding-block: 48px;
+    }
+
+    .rws-schritte__liste {
+      grid-template-columns: 1fr;
+      gap: 28px;
+      margin-block: 28px;
+    }
+
+    .rws-schritt {
+      display: grid;
+      grid-template-columns: 72px 1fr;
+      column-gap: 12px;
+      padding-top: 20px;
+    }
+
+    .rws-schritt__nummer {
+      grid-row: span 2;
+      margin: 0;
+      font-size: 5.5rem;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "RWS Schritte",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Überschrift", "default": "So funktioniert's" },
+    { "type": "text", "id": "button", "label": "Knopf: Text" },
+    { "type": "url", "id": "link", "label": "Knopf: Link" }
+  ],
+  "blocks": [
+    {
+      "type": "schritt",
+      "name": "Schritt",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Titel", "default": "Schritt" },
+        { "type": "textarea", "id": "text", "label": "Text" }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [{ "name": "RWS Schritte", "blocks": [{ "type": "schritt" }, { "type": "schritt" }, { "type": "schritt" }] }]
+}
+{% endschema %}

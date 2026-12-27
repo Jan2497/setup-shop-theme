@@ -1,0 +1,99 @@
+{%- comment -%} RennWelten Setups: Vorteile mit Symbolen {%- endcomment -%}
+<div class="rws-vorteile">
+  <ul class="rws-breite rws-vorteile__liste">
+    {%- for block in section.blocks -%}
+      <li class="rws-vorteil rws-auftritt" {{ block.shopify_attributes }}>
+        <svg viewBox="0 0 32 32" width="40" height="40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square">
+          {%- case block.settings.icon -%}
+            {%- when 'liste' -%}
+              <path d="M5 4h22v24H5zM10 11h2M16 11h6M10 16h2M16 16h6M10 21h2M16 21h6"/>
+            {%- when 'geraete' -%}
+              <path d="M3 5h19v13H3zM9 23h7M12.5 18v5"/><path d="M17 22h11l1.5 6h-3l-1.5-2h-5l-1.5 2h-3z" fill="var(--rws-flaeche)"/>
+            {%- when 'download' -%}
+              <path d="M16 4v16M9 14l7 7 7-7M4 22v6h24v-6"/>
+            {%- when 'updates' -%}
+              <path d="M27 13A11.5 11.5 0 0 0 6 10M6 4v6h6M5 19a11.5 11.5 0 0 0 21 3M26 28v-6h-6"/>
+          {%- endcase -%}
+        </svg>
+        <span>{{ block.settings.text }}</span>
+      </li>
+    {%- endfor -%}
+  </ul>
+</div>
+
+{% stylesheet %}
+  .rws-vorteile {
+    background: var(--rws-flaeche);
+  }
+
+  .rws-vorteile__liste {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+    margin-block: 0;
+    padding-block: 36px;
+    list-style: none;
+  }
+
+  .rws-vorteil {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    font-family: var(--font-heading--family);
+    font-style: var(--font-heading--style);
+    font-weight: var(--font-heading--weight);
+    font-size: clamp(1.25rem, 1.7vw, 1.625rem);
+    line-height: 1.1;
+  }
+
+  .rws-vorteil svg {
+    flex: none;
+    color: var(--rws-orange);
+  }
+
+  @media screen and (max-width: 989px) {
+    .rws-vorteile__liste {
+      grid-template-columns: 1fr 1fr;
+      gap: 24px 16px;
+      padding-block: 28px;
+    }
+
+    .rws-vorteil {
+      gap: 12px;
+    }
+
+    .rws-vorteil svg {
+      width: 32px;
+      height: 32px;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "RWS Vorteile",
+  "blocks": [
+    {
+      "type": "vorteil",
+      "name": "Vorteil",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Symbol",
+          "options": [
+            { "value": "liste", "label": "Liste" },
+            { "value": "geraete", "label": "PC und Konsole" },
+            { "value": "download", "label": "Download" },
+            { "value": "updates", "label": "Updates" }
+          ],
+          "default": "liste"
+        },
+        { "type": "text", "id": "text", "label": "Text", "default": "Vorteil" }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [{ "name": "RWS Vorteile", "blocks": [{ "type": "vorteil" }, { "type": "vorteil" }, { "type": "vorteil" }, { "type": "vorteil" }] }]
+}
+{% endschema %}
