@@ -13,7 +13,7 @@
       "type": "rws-hero",
       "name": "Start: Einstieg",
       "settings": {
-        "image": "shopify://shop_images/2399420_20260304102132_1.png",
+        "image": "shopify://shop_images/start-hero-bmw-m4.jpg",
         "heading": "Setups, mit denen du schneller wirst",
         "text": "Für ACC und LMU, auf PC und Konsole. Jedes Pack mit einer kleinen Übersicht, welches Setup wofür ist.",
         "button_1": "ACC Setups",
@@ -35,7 +35,8 @@
             "position": 45,
             "title": "ACC",
             "text": "GT3, GT2, GT4, Bundles und Beginner Packs",
-            "link": "shopify://collections/acc-gt3"
+            "link": "shopify://collections/acc-gt3",
+            "image": "shopify://shop_images/start-acc-ferrari-296.jpg"
           }
         },
         "s_lmu": {
