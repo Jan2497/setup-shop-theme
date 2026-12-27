@@ -84,7 +84,7 @@
             "image": "shopify://shop_images/start-hero-bmw-m4.jpg",
             "title": "Beginner Pack",
             "setups": "51 bis 75 Setups",
-            "info": "Ein Auto. Einfache, stabile Setups für den Einstieg, für Quali und Rennen, bei fast allen Autos auch für Regen.",
+            "info": "Ein Auto. Nur die Safe-Setups, für Quali und Rennen, bei fast allen Autos auch für Regen.",
             "button": "Auto wählen",
             "link": "shopify://collections/acc-beginner"
           }
@@ -193,7 +193,8 @@
         "heading": "So funktioniert's",
         "numbers": true,
         "dark": true,
-        "links": "<a href=\"/pages/installation\">Zur Installationsanleitung</a> · <a href=\"https://www.youtube.com/watch?v=GfUOuUwbjtg\">Video auf YouTube: Trailbraking erklärt</a>"
+        "button": "Zur Installationsanleitung",
+        "button_link": "shopify://pages/installation"
       },
       "blocks": {
         "s1": {
@@ -234,26 +235,15 @@
         "label_in": "Enthalten in"
       },
       "blocks": {
-        "a1": {
-          "type": "art",
-          "settings": {
-            "title": "Beginner",
-            "text": "Auf Stabilität gebaut. Das Auto bleibt ruhig auf der Bremse und verzeiht kleine Fehler.",
-            "level": 1,
-            "level_text": "niedrig",
-            "for": "du neu in ACC bist oder ein neues Auto lernst",
-            "in": "Beginner Packs"
-          }
-        },
         "a2": {
           "type": "art",
           "settings": {
             "title": "Safe",
-            "text": "Schnell und gutmütig. Damit fängst du im Ultimate Pack am besten an.",
-            "level": 2,
-            "level_text": "mittel",
-            "for": "du schnell sein willst, das Auto aber erst kennenlernst",
-            "in": "Ultimate Packs, GT3 und Elite Bundle"
+            "text": "Schnell und gutmütig. Das Auto bleibt ruhig auf der Bremse und verzeiht kleine Fehler.",
+            "level": 1,
+            "level_text": "niedrig",
+            "for": "du neu bist oder ein Auto erst kennenlernst",
+            "in": "Beginner Pack, Ultimate Pack, GT3 und Elite Bundle"
           }
         },
         "a3": {
@@ -264,15 +254,26 @@
             "level": 3,
             "level_text": "hoch",
             "for": "du deinem Auto schon vertraust",
-            "in": "Ultimate Packs, GT3 und Elite Bundle"
+            "in": "Ultimate Pack, GT3 und Elite Bundle"
           }
         }
       },
       "block_order": [
-        "a1",
         "a2",
         "a3"
       ]
+    },
+    "video": {
+      "type": "rws-video",
+      "name": "Start: Erklärvideo",
+      "settings": {
+        "heading": "Trailbraking erklärt",
+        "text": "Das Prinzip im Video, die fertigen Werte im Shop.",
+        "video": "https://www.youtube.com/watch?v=GfUOuUwbjtg",
+        "image": "shopify://shop_images/start-acc-ferrari-296.jpg",
+        "button": "Auf YouTube ansehen",
+        "note": "Klickst du auf das Bild, wird das Video von YouTube geladen."
+      }
     }
   },
   "order": [
@@ -281,6 +282,7 @@
     "acc",
     "lmu",
     "arten",
+    "video",
     "howto"
   ]
 }
