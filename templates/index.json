@@ -81,7 +81,7 @@
           "settings": {
             "product": "acc-bmw-m4-gt3-beginner",
             "from": false,
-            "image": "shopify://shop_images/start-hero-bmw-m4.jpg",
+            "image": "shopify://shop_images/start-beginner-porsche.jpg",
             "title": "Beginner Pack",
             "setups": "51 bis 75 Setups",
             "info": "Safe für ein Auto, fast immer auch für Regen.",
@@ -268,7 +268,7 @@
       "name": "Start: Erklärvideo",
       "settings": {
         "heading": "Trailbraking erklärt",
-        "text": "So gewinnst du Zeit auf der Bremse.",
+        "text": "Eine der absoluten Grundlagen auf der Bremse. Das sollte jeder einmal verinnerlicht haben.",
         "video": "https://www.youtube.com/watch?v=GfUOuUwbjtg",
         "image": "shopify://shop_images/video-trailbraking.jpg",
         "note": "Beim Abspielen wird das Video von YouTube geladen."

@@ -1,8 +1,15 @@
 {%- comment -%}
-  Text, der nur bei Produkten einer bestimmten Sim erscheint.
-  Beispiel: Der Konsolen-Hinweis passt nur zu ACC.
+  Text, der nur bei Produkten einer bestimmten Sim erscheint, auf Wunsch nur bei einem Paket.
+  Beispiele: Konsolen-Hinweis nur bei ACC, Safe-Hinweis nur bei Beginner Packs.
 {%- endcomment -%}
-{%- if closest.product.metafields.setup.sim.value == block.settings.sim -%}
+{%- assign daten = closest.product.metafields.setup -%}
+{%- assign zeigen = false -%}
+{%- if daten.sim.value == block.settings.sim -%}
+  {%- if block.settings.paket == 'alle' or block.settings.paket == blank or daten.paket.value == block.settings.paket -%}
+    {%- assign zeigen = true -%}
+  {%- endif -%}
+{%- endif -%}
+{%- if zeigen -%}
   <div class="setup-sim-text rte" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
 {%- endif -%}
 
@@ -20,6 +27,13 @@
         { "value": "ACC", "label": "ACC" },
         { "value": "LMU", "label": "LMU" },
         { "value": "AC EVO", "label": "AC EVO" }
+      ] },
+    { "type": "select", "id": "paket", "label": "Nur bei diesem Paket zeigen", "default": "alle",
+      "options": [
+        { "value": "alle", "label": "Alle" },
+        { "value": "Beginner", "label": "Beginner" },
+        { "value": "Ultimate", "label": "Ultimate" },
+        { "value": "Bundle", "label": "Bundle" }
       ] },
     { "type": "richtext", "id": "text", "label": "Text" }
   ],

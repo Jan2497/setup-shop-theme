@@ -283,6 +283,15 @@
               "block_order": [
                 "r1"
               ]
+            },
+            "safe_hinweis": {
+              "type": "setup-sim-text",
+              "name": "Safe-Hinweis (Beginner)",
+              "settings": {
+                "sim": "ACC",
+                "paket": "Beginner",
+                "text": "<p>In diesem Pack stecken die <strong>Safe-Setups</strong> aus dem Ultimate Pack.</p>"
+              }
             }
           },
           "block_order": [
@@ -290,6 +299,7 @@
             "divider_VJhene",
             "variant_picker_R3rGDr",
             "buy_buttons_eYQEYi",
+            "safe_hinweis",
             "konsole",
             "inhalt",
             "text_aEtTtq"
