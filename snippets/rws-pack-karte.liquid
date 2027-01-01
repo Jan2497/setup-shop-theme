@@ -239,4 +239,35 @@
       font-size: 0.875rem;
     }
   }
+
+  /* ACC: Produktbilder sind quadratisch und werden immer ganz gezeigt, ohne Verlauf darüber */
+  .rws-pack--acc .rws-pack__bild {
+    aspect-ratio: 1 / 1;
+  }
+
+  .rws-pack--acc .rws-pack__bild img {
+    object-position: 50% 50%;
+  }
+
+  .rws-pack--acc .rws-pack__bild::after {
+    content: none;
+  }
+
+  .rws-pack--acc .rws-pack__text {
+    padding-top: 18px;
+  }
+
+  /* Handy: ganzes Bild als kleine Kachel links */
+  @media screen and (max-width: 749px) {
+    .rws-pack--acc .rws-pack__bild {
+      align-self: flex-start;
+      width: 128px;
+      margin: 14px 0 14px 14px;
+      border-radius: 6px;
+    }
+
+    .rws-pack--acc .rws-pack__text {
+      padding: 14px;
+    }
+  }
 {% endstylesheet %}
